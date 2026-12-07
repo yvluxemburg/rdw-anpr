@@ -11,13 +11,13 @@
 :root[data-theme=light]{color-scheme:light;--bg:#ecf2fa;--shell:#f9fbff;--panel:#fff;--raised:#edf4ff;--line:#c5d3e6;--text:#14243d;--muted:#465a76;--blue:#164fae;--green:#096742;--orange:#814a00;--red:#a92239}
 @media(prefers-color-scheme:light){:root[data-theme=auto]{color-scheme:light;--bg:#ecf2fa;--shell:#f9fbff;--panel:#fff;--raised:#edf4ff;--line:#c5d3e6;--text:#14243d;--muted:#465a76;--blue:#164fae;--green:#096742;--orange:#814a00;--red:#a92239}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:15px}button,input,select,textarea{font:inherit;color:inherit}button,select,input:not([type=checkbox],[type=range]),textarea{border:1px solid var(--line);border-radius:9px;background:var(--raised);padding:.63rem .8rem;min-height:44px}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);vertical-align:middle}input[type=range]{accent-color:var(--primary);max-width:100%}input,select,textarea{max-width:100%;min-width:0}textarea{width:100%;resize:vertical}button.primary{background:var(--primary);color:white;border-color:transparent}.danger{color:var(--red)}a{color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}[hidden]{display:none!important}
-header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,main,footer{max-width:1420px;margin:auto;padding-inline:clamp(14px,4vw,48px)}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.4px}.mark{display:grid;place-items:center;background:var(--primary);color:white;width:38px;height:38px;border-radius:10px;font-size:23px}.version,.pill{background:var(--raised);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}.version{color:var(--muted)}nav{display:flex;gap:5px;overflow:auto}nav button{white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding-inline:clamp(9px,2vw,22px)}nav button[aria-current=page]{border-color:var(--blue);color:var(--blue)}.icon{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.mark .icon{width:24px;height:24px;margin:0}main{padding-block:26px 36px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:15px}p{line-height:1.55}.muted,small{color:var(--muted)}.heading,.row,.toolbar,.statuses{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.heading{justify-content:space-between;margin-bottom:19px}.heading p{margin-top:5px}.spread{justify-content:space-between}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.stack{display:grid;gap:14px}.scanner-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr);gap:15px;align-items:start}.camera-panel{padding:0;overflow:hidden}.camera-head,.camera-controls{padding:12px 15px}.camera-head{border-bottom:1px solid var(--line)}.camera-controls{border-top:1px solid var(--line)}.viewport{position:relative;display:grid;place-items:center;background:#080e19;aspect-ratio:16/9;min-height:180px;overflow:hidden;color:#e3ecff}.viewport:fullscreen{height:100%;width:100%}#leave-fullscreen{display:none}.viewport:fullscreen #leave-fullscreen{display:block;position:absolute;right:12px;top:12px;z-index:2}.viewport video{position:absolute;width:100%;height:100%;object-fit:contain}.viewport canvas{display:none}.viewport .frame{position:absolute;border:1px solid #6daaff70;border-radius:8px;pointer-events:none;background:linear-gradient(#75aaff12,#75aaff03);width:76%;height:27%;left:12%;top:36.5%}.corner{position:absolute;width:22px;height:16px;border:0 solid #71aaff}.tl{left:-1px;top:-1px;border-width:2px 0 0 2px;border-radius:8px 0 0 0}.tr{right:-1px;top:-1px;border-width:2px 2px 0 0;border-radius:0 8px 0 0}.bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0;border-radius:0 0 8px 0}.camera-message{position:absolute;top:15%;text-align:center;padding:0 10px}.camera-message .icon{width:25px;height:25px;margin:0 0 6px}.camera-caption{position:absolute;bottom:11%;font-size:12px;color:#a6bad8;text-align:center;padding-inline:8px}.plate{display:inline-flex;align-items:stretch;border:2px solid #202116;border-radius:8px;background:#ffcd38;color:#11171f;overflow:hidden;white-space:nowrap;font-size:clamp(22px,4vw,34px);line-height:1.2;font-family:system-ui,sans-serif;font-weight:850;letter-spacing:.07em;width:max-content;max-width:100%;box-shadow:0 0 0 1px #e6b837}.plate .nl{display:grid;place-items:center;background:#1545a0;color:#fff;font-size:9px;padding:3px 4px;letter-spacing:0;min-width:24px}.plate .digits{padding:5px 11px}.plate.small{font-size:19px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}.green{color:var(--green)}.orange{color:var(--orange)}.red{color:var(--red)}.blue{color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-block:15px}.stat strong{font-size:26px;display:block;margin-bottom:3px}.stat{padding:12px}.notice{border-left:3px solid currentColor;padding:8px 10px;border-radius:5px;background:var(--raised);overflow-wrap:anywhere}.fields,.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.fields label{display:grid;align-content:start;gap:5px}.fields label.check{display:flex;align-items:center;gap:8px}.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:13px;margin:0}.data dt{color:var(--muted);font-size:13px}.data dd{margin:4px 0 0;overflow-wrap:anywhere}.records{display:grid;gap:9px}.record{background:var(--raised);padding:12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.record summary{cursor:pointer}.record details[open] summary{margin-bottom:12px}.photo img{width:100%;max-height:230px;object-fit:contain;background:#080e19;border-radius:8px}.photo .row{margin-top:8px}.matrix{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}footer{padding-block:15px 25px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}#feedback{position:fixed;z-index:5;bottom:16px;right:16px;width:min(410px,calc(100% - 32px));box-shadow:0 10px 38px #0005}#test-banner{margin-bottom:15px}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:20px;width:min(540px,calc(100% - 24px));max-height:90dvh;overflow:auto}dialog::backdrop{background:#0009}.subtle{font-size:13px}
+header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,main,footer{max-width:1420px;margin:auto;padding-inline:clamp(14px,4vw,48px)}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.4px}.mark{display:grid;place-items:center;background:var(--primary);color:white;width:38px;height:38px;border-radius:10px;font-size:23px}.version,.pill{background:var(--raised);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}.version{color:var(--muted)}nav{display:flex;gap:5px;overflow:auto}nav button{white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding-inline:clamp(9px,2vw,22px)}nav button[aria-current=page]{border-color:var(--blue);color:var(--blue)}.icon{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.mark .icon{width:24px;height:24px;margin:0}main{padding-block:26px 36px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:15px}p{line-height:1.55}.muted,small{color:var(--muted)}.heading,.row,.toolbar,.statuses{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.heading{justify-content:space-between;margin-bottom:19px}.heading p{margin-top:5px}.spread{justify-content:space-between}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.stack{display:grid;gap:14px}.scanner-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr);gap:15px;align-items:start}.camera-panel{padding:0;overflow:hidden}.camera-head,.camera-controls{padding:12px 15px}.camera-head{border-bottom:1px solid var(--line)}.camera-controls{border-top:1px solid var(--line)}.viewport{position:relative;display:grid;place-items:center;background:#080e19;aspect-ratio:16/9;min-height:180px;overflow:hidden;color:#e3ecff}.viewport:fullscreen{height:100%;width:100%}#leave-fullscreen{display:none}.viewport:fullscreen #leave-fullscreen{display:block;position:absolute;right:12px;top:12px;z-index:2}.viewport video{position:absolute;width:100%;height:100%;object-fit:contain}.viewport canvas{display:none}.viewport .frame{position:absolute;border:2px solid #72e6b5;border-radius:5px;pointer-events:none;box-shadow:0 0 0 1px #0b1220b0}.corner{position:absolute;width:22px;height:16px;border:0 solid #71aaff}.tl{left:-1px;top:-1px;border-width:2px 0 0 2px;border-radius:8px 0 0 0}.tr{right:-1px;top:-1px;border-width:2px 2px 0 0;border-radius:0 8px 0 0}.bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0;border-radius:0 0 8px 0}.camera-message{position:absolute;top:15%;text-align:center;padding:0 10px}.camera-message .icon{width:25px;height:25px;margin:0 0 6px}.camera-caption{position:absolute;bottom:11%;font-size:12px;color:#a6bad8;text-align:center;padding-inline:8px}.plate{display:inline-flex;align-items:stretch;border:2px solid #202116;border-radius:8px;background:#ffcd38;color:#11171f;overflow:hidden;white-space:nowrap;font-size:clamp(22px,4vw,34px);line-height:1.2;font-family:system-ui,sans-serif;font-weight:850;letter-spacing:.07em;width:max-content;max-width:100%;box-shadow:0 0 0 1px #e6b837}.plate .nl{display:grid;place-items:center;background:#1545a0;color:#fff;font-size:9px;padding:3px 4px;letter-spacing:0;min-width:24px}.plate .digits{padding:5px 11px}.plate.small{font-size:19px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}.green{color:var(--green)}.orange{color:var(--orange)}.red{color:var(--red)}.blue{color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-block:15px}.stat strong{font-size:26px;display:block;margin-bottom:3px}.stat{padding:12px}.notice{border-left:3px solid currentColor;padding:8px 10px;border-radius:5px;background:var(--raised);overflow-wrap:anywhere}.fields,.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.fields label{display:grid;align-content:start;gap:5px}.fields label.check{display:flex;align-items:center;gap:8px}.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:13px;margin:0}.data dt{color:var(--muted);font-size:13px}.data dd{margin:4px 0 0;overflow-wrap:anywhere}.records{display:grid;gap:9px}.record{background:var(--raised);padding:12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.record summary{cursor:pointer}.record details[open] summary{margin-bottom:12px}.photo img{width:100%;max-height:230px;object-fit:contain;background:#080e19;border-radius:8px}.photo .row{margin-top:8px}.matrix{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}footer{padding-block:15px 25px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}#feedback{position:fixed;z-index:5;bottom:16px;right:16px;width:min(410px,calc(100% - 32px));box-shadow:0 10px 38px #0005}#test-banner{margin-bottom:15px}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:20px;width:min(540px,calc(100% - 24px));max-height:90dvh;overflow:auto}dialog::backdrop{background:#0009}.subtle{font-size:13px}
 @media(max-width:850px){.scanner-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:470px){nav .icon{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.camera-controls button{flex-grow:1}.heading{align-items:flex-start}}
 </style>
 </head>
 <body>
-<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.2.0</span></div><span class="pill muted">Technisch prototype</span></div>
+<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.3.0</span></div><span class="pill muted">Technisch prototype</span></div>
 <nav aria-label="Hoofdnavigatie">
 <button data-page="scanner" aria-current="page"><span data-icon="scan"></span>Scanner</button><button data-page="hits"><span data-icon="flag"></span>Hits</button><button data-page="search"><span data-icon="search"></span>Voertuig zoeken</button><button data-page="photos"><span data-icon="photo"></span>Foto’s</button><button data-page="settings"><span data-icon="settings"></span>Instellingen</button>
 </nav></header>
@@ -27,7 +27,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <div class="heading"><div><h1>Scanner</h1><p class="muted">Nederlandse kentekens herkennen en controleren met RDW Open Data.</p></div><div class="statuses"><span id="internet" class="pill"></span><span id="rdw-status" class="pill"></span></div></div>
 <div class="scanner-grid">
 <div class="panel camera-panel"><div class="camera-head row spread"><h2><span data-icon="camera"></span>Live camera</h2><span id="camera-status" class="pill muted">Camera uit</span></div>
-<div id="viewport" class="viewport"><video id="video" playsinline muted></video><div id="camera-message" class="camera-message"><span data-icon="camera"></span><p>Camera staat uit</p></div><div id="frame" class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div><button id="leave-fullscreen" type="button">Volledig scherm sluiten</button><div class="camera-caption">Plaats het kenteken in het herkenningskader</div></div>
+<div id="viewport" class="viewport"><video id="video" playsinline muted></video><div id="camera-message" class="camera-message"><span data-icon="camera"></span><p>Camera staat uit</p></div><div id="frame" class="frame" aria-hidden="true" hidden></div><button id="leave-fullscreen" type="button">Volledig scherm sluiten</button><div class="camera-caption">Zoekt in het hele camerabeeld</div></div>
 <div class="camera-controls toolbar"><button id="start" class="primary"><span data-icon="play"></span>Start scanner</button><button id="pause" disabled>Pauzeren</button><button id="stop" disabled>Stoppen</button><button id="fullscreen" title="Volledig scherm" aria-label="Volledig scherm"><span data-icon="expand"></span></button><button id="next-camera" disabled>Camera wisselen</button><button id="torch" disabled>Zaklamp</button><button id="manual-photo" disabled>Foto maken</button><label class="row subtle" for="live-zoom">Zoom <input id="live-zoom" type="range" min="1" max="10" step=".1" value="1" disabled><output id="zoom-value" for="live-zoom">1×</output></label></div></div>
 <aside class="panel stack"><div class="row spread"><h2>Laatste herkenning</h2><span id="confidence" class="pill muted">— %</span></div><div id="latest-plate"></div><p id="latest-model" class="muted">Wacht op een herkenning.</p><div id="latest-alerts" class="stack" aria-live="polite"></div><div class="row spread subtle"><span class="muted">Laatste RDW-bevraging</span><strong id="latest-time">—</strong></div><div id="scan-review"></div></aside>
 </div>
@@ -67,7 +67,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <dialog id="review-dialog"></dialog>
 <script>
 'use strict';
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const $ = id => document.getElementById(id);
 const query = selector => [...document.querySelectorAll(selector)];
 const when = value => new Date(value).toLocaleString('nl-NL');
@@ -115,7 +115,7 @@ const VEHICLE_FIELDS = {
   maximum_trekken_massa_geremd:'Geremd trekgewicht (kg)',maximum_massa_trekken_ongeremd:'Ongeremd trekgewicht (kg)'
 };
 const defaults = () => ({
-  theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:1500,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
+  theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:500,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
   shortApk:7,longApk:30,layoutRules:[],sound:true,volume:45,gps:false,photos:false,retention:14,test:false,
   triggers:Object.fromEntries(Object.entries(TRIGGERS).map(([id,[,,priority,tone,hit]]) =>
     [id,{enabled:true,show:true,audio:id !== 'clear',tone,hit,photo:false,priority}]))
@@ -130,7 +130,7 @@ class SettingsManager {
     this.value = defaults();
     try {
       const raw = JSON.parse(localStorage.getItem(SETTING_KEY) || '{}');
-      for (const key of Object.keys(this.value)) if (key !== 'triggers' && key !== 'layoutRules') this.set(key, raw?.[key], false);
+      for (const key of Object.keys(this.value)) if (key !== 'triggers' && key !== 'layoutRules') this.set(key, key === 'interval' && raw?.interval === 1500 && !raw?.version ? 500 : raw?.[key], false);
       this.setRules(raw?.layoutRules,false);
       for (const [id, settings] of Object.entries(this.value.triggers)) {
         for (const key of Object.keys(settings)) this.trigger(id, key, raw?.triggers?.[id]?.[key], false);
@@ -161,7 +161,7 @@ class SettingsManager {
     this.value.layoutRules = rules.map(rule => VehicleRule.clean(rule)).filter(Boolean).slice(0,20);
     if (persist) this.save();
   }
-  save() { localStorage.setItem(SETTING_KEY, JSON.stringify(this.value)); }
+  save() { localStorage.setItem(SETTING_KEY, JSON.stringify({...this.value,version:VERSION})); }
   clear() { localStorage.removeItem(SETTING_KEY); this.value = defaults(); }
 }
 
@@ -475,13 +475,25 @@ class CameraManager {
     const vw = this.viewport.clientWidth, vh = this.viewport.clientHeight;
     if (!vw || !vh) return;
     const scale = Math.min(vw/w,vh/h);
-    const displayW = w*scale, displayH = h*scale;
-    const width = Math.min(displayW*this.zoom, vw)*.78;
-    const height = Math.min(displayH*this.zoom*.42, width*.38, vh*.55);
-    Object.assign(this.frame.style,{width:width+'px',height:height+'px',left:(vw-width)/2+'px',top:(vh-height)/2+'px'});
+    const factor = scale*this.zoom;
     this.video.style.transform = 'scale(' + this.zoom + ')';
-    const sw = Math.round(width / scale / this.zoom), sh = Math.round(height / scale / this.zoom);
+    const sw = Math.min(w,Math.round(vw/factor)), sh = Math.min(h,Math.round(vh/factor));
     this.crop = {x:Math.floor((w-sw)/2),y:Math.floor((h-sh)/2),w:sw,h:sh};
+    this.previewGeometry = {factor,left:(vw-w*factor)/2,top:(vh-h*factor)/2};
+    this.clearBox();
+  }
+  clearBox() {
+    clearTimeout(this.boxTimer);
+    this.frame.hidden = true;
+  }
+  showBox(area) {
+    this.clearBox();
+    if (!area || !this.previewGeometry) return;
+    const {factor,left,top} = this.previewGeometry;
+    Object.assign(this.frame.style,{width:area.w*factor+'px',height:area.h*factor+'px',
+      left:left+area.x*factor+'px',top:top+area.y*factor+'px'});
+    this.frame.hidden = false;
+    this.boxTimer = setTimeout(() => this.clearBox(),850);
   }
   stop() {
     clearTimeout(this.muteTimer);
@@ -491,7 +503,8 @@ class CameraManager {
     tracks.forEach(track => track.stop());
     this.video.srcObject = null;
     this.video.style.transform = '';
-    this.frame.removeAttribute('style');
+    this.clearBox();
+    this.previewGeometry = null;
     this.crop = null;
     this.torch = false;
   }
@@ -519,9 +532,76 @@ class CameraManager {
   }
 }
 
+
+class PlateLocator {
+  constructor() {
+    this.canvas = document.createElement('canvas');
+    this.context = this.canvas.getContext('2d',{willReadFrequently:true});
+  }
+  // Score separate yellow regions, so a nearby yellow object cannot enlarge the plate crop.
+  locate(source,area) {
+    const scale = Math.min(1,540/Math.max(area.w,area.h));
+    const w = Math.max(1,Math.round(area.w*scale)), h = Math.max(1,Math.round(area.h*scale));
+    if (this.canvas.width !== w) this.canvas.width = w;
+    if (this.canvas.height !== h) this.canvas.height = h;
+    this.context.drawImage(source,area.x,area.y,area.w,area.h,0,0,w,h);
+    const pixels = this.context.getImageData(0,0,w,h).data;
+    const mask = new Uint8Array(w*h), queue = new Int32Array(w*h);
+    for (let i=0;i<mask.length;i++) {
+      const j = i*4, r = pixels[j], g = pixels[j+1], b = pixels[j+2];
+      if (r >= 66 && g >= 50 && r >= g*.91 && g >= r*.48 &&
+          r-b >= Math.max(24,r*.22) && g-b >= Math.max(13,g*.15)) mask[i] = 1;
+    }
+    const candidates = [];
+    for (let first=0;first<mask.length;first++) {
+      if (!mask[first]) continue;
+      queue[0] = first; mask[first] = 0;
+      let end = 1, left = w, right = 0, top = h, bottom = 0;
+      let sumX = 0, sumY = 0, sumXX = 0, sumYY = 0, sumXY = 0;
+      for (let start=0;start<end;start++) {
+        const i = queue[start], x = i%w, y = Math.floor(i/w);
+        left = Math.min(left,x); right = Math.max(right,x); top = Math.min(top,y); bottom = Math.max(bottom,y);
+        sumX += x; sumY += y; sumXX += x*x; sumYY += y*y; sumXY += x*y;
+        if (x > 0 && mask[i-1]) { mask[i-1] = 0; queue[end++] = i-1; }
+        if (x+1 < w && mask[i+1]) { mask[i+1] = 0; queue[end++] = i+1; }
+        if (y > 0 && mask[i-w]) { mask[i-w] = 0; queue[end++] = i-w; }
+        if (y+1 < h && mask[i+w]) { mask[i+w] = 0; queue[end++] = i+w; }
+      }
+      const bw = right-left+1, bh = bottom-top+1, density = end/(bw*bh);
+      if (bw < 21 || bh < 5 || density < .31 || density > .98 || bw*bh > w*h*.49) continue;
+      const varianceX = sumXX-sumX*sumX/end, varianceY = sumYY-sumY*sumY/end;
+      const covariance = sumXY-sumX*sumY/end;
+      const tilt = .5*Math.atan2(2*covariance,varianceX-varianceY);
+      const angle = Math.abs(tilt) < .4 && bw/bh > 1.8 ? tilt : 0;
+      const cosine = Math.cos(angle), sine = Math.sin(angle);
+      const cx = (left+right)/2, cy = (top+bottom)/2;
+      let minU = Infinity,maxU = -Infinity,minV = Infinity,maxV = -Infinity;
+      for (let index=0;index<end;index++) {
+        const i = queue[index], x = i%w-cx, y = Math.floor(i/w)-cy;
+        const u = x*cosine+y*sine, v = -x*sine+y*cosine;
+        minU = Math.min(minU,u); maxU = Math.max(maxU,u); minV = Math.min(minV,v); maxV = Math.max(maxV,v);
+      }
+      const spanW = maxU-minU+1, spanH = maxV-minV+1, ratio = spanW/spanH;
+      if (ratio < 1.15 || ratio > 7.4 || spanH < 4) continue;
+      const pad = Math.max(1,Math.round(bh*.08));
+      const x = Math.max(0,left-pad), y = Math.max(0,top-pad);
+      const u = (minU+maxU)/2, v = (minV+maxV)/2;
+      const region = {x:area.x+Math.floor(x/scale),y:area.y+Math.floor(y/scale),
+        w:Math.min(area.w-Math.floor(x/scale),Math.ceil((right+pad+1-x)/scale)),
+        h:Math.min(area.h-Math.floor(y/scale),Math.ceil((bottom+pad+1-y)/scale))};
+      candidates.push({...region,angle,cx:area.x+(cx+u*cosine-v*sine)/scale,
+        cy:area.y+(cy+u*sine+v*cosine)/scale,
+        textW:(spanW+pad*2)/scale,textH:(spanH+pad*2)/scale,
+        stacked:ratio<2.1,detected:true,rank:Math.sqrt(end)*density*(ratio>=2.1 && ratio<=6 ? 1 : .65)});
+    }
+    return candidates.sort((a,b) => b.rank-a.rank).slice(0,3);
+  }
+}
+
 class OCREngine {
   constructor(diagnostics) {
     this.diagnostics = diagnostics;
+    this.locator = new PlateLocator();
     this.canvas = document.createElement('canvas');
     this.context = this.canvas.getContext('2d',{willReadFrequently:true});
   }
@@ -569,78 +649,92 @@ class OCREngine {
     })().finally(() => { this.loading = null; });
     return this.loading;
   }
-  // Beperk het pixelbudget en zoek een brede gele regio binnen het zichtbare kader.
-  prepare(video, area) {
-    const width = Math.min(780, Math.max(480,area.w));
-    const height = Math.max(1,Math.round(area.h*width/area.w));
-    this.canvas.width = width; this.canvas.height = height;
-    this.context.drawImage(video,area.x,area.y,area.w,area.h,0,0,width,height);
-    let image = this.context.getImageData(0,0,width,height);
-    let minX = width, minY = height, maxX = 0, maxY = 0, count = 0;
-    for (let y=0;y<height;y+=2) for (let x=0;x<width;x+=2) {
-      const i = (y*width+x)*4;
-      const [r,g,b] = [image.data[i],image.data[i+1],image.data[i+2]];
-      if (r > 110 && g > 85 && r >= g*.92 && g-b > 32 && r-b > 42) {
-        minX = Math.min(minX,x); maxX = Math.max(maxX,x);
-        minY = Math.min(minY,y); maxY = Math.max(maxY,y); count++;
-      }
-    }
-    const yellowWidth = maxX-minX, yellowHeight = maxY-minY;
-    let plateArea = null;
-    if (yellowWidth > width*.25 && yellowHeight > 8 && yellowWidth/yellowHeight > 2.4 && count*4 > yellowWidth*yellowHeight*.31) {
-      const x = Math.max(0,minX-4), y = Math.max(0,minY-3);
-      const w = Math.min(width-x,yellowWidth+10), h = Math.min(height-y,yellowHeight+8);
-      image = this.context.getImageData(x,y,w,h);
-      plateArea = {x:area.x+Math.round(x/width*area.w),y:area.y+Math.round(y/height*area.h),
-        w:Math.round(w/width*area.w),h:Math.round(h/height*area.h)};
-      this.canvas.width = w+18; this.canvas.height = h+18;
-      this.context.fillStyle = '#fff';
-      this.context.fillRect(0,0,this.canvas.width,this.canvas.height);
-    }
-    const w = image.width,h = image.height;
-    const gray = new Float32Array(w*h), smooth = new Float32Array(w*h);
-    let sum = 0;
+  prepare(source,region,binary = false) {
+    const width = region.textW || region.w, height = region.textH || region.h;
+    const scale = Math.min(420/width,region.stacked ? 160/height : 105/height);
+    const w = Math.max(1,Math.round(width*scale)), h = Math.max(1,Math.round(height*scale));
+    const padding = 12;
+    this.canvas.width = w+padding*2; this.canvas.height = h+padding*2;
+    const ctx = this.context;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0,0,this.canvas.width,this.canvas.height);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(padding,padding,w,h); ctx.clip();
+    ctx.translate(padding+w/2,padding+h/2);
+    ctx.scale(scale,scale);
+    ctx.rotate(-(region.angle || 0));
+    ctx.drawImage(source,-(region.cx ?? region.x+region.w/2),-(region.cy ?? region.y+region.h/2));
+    ctx.restore();
+    const image = ctx.getImageData(padding,padding,w,h);
+    const gray = new Uint8Array(w*h), histogram = new Uint32Array(256);
     for (let i=0;i<gray.length;i++) {
       const j = i*4;
-      gray[i] = image.data[j]*.30 + image.data[j+1]*.59 + image.data[j+2]*.11;
-      sum += gray[i];
+      const value = Math.round(image.data[j]*.35+image.data[j+1]*.56+image.data[j+2]*.09);
+      gray[i] = value; histogram[value]++;
     }
+    const percentile = fraction => {
+      let count = 0;
+      for (let value=0;value<256;value++) {
+        count += histogram[value];
+        if (count >= gray.length*fraction) return value;
+      }
+      return 255;
+    };
+    const low = percentile(.09), high = percentile(.87), range = Math.max(35,high-low);
     for (let i=0;i<gray.length;i++) {
-      if (i < w || i >= gray.length-w || i%w === 0 || i%w === w-1) smooth[i] = gray[i];
-      else smooth[i] = (gray[i]*4 + gray[i-1]+gray[i+1]+gray[i-w]+gray[i+w])/8;
-    }
-    const midpoint = Math.max(90,Math.min(170,sum/gray.length));
-    for (let i=0;i<gray.length;i++) {
-      const sharpened = gray[i] + (gray[i]-smooth[i])*.35;
-      const value = (sharpened-midpoint)*1.58+135;
+      const inside = i >= w && i < gray.length-w && i%w !== 0 && i%w !== w-1;
+      const smooth = inside ? (gray[i-1]+gray[i+1]+gray[i-w]+gray[i+w])/4 : gray[i];
+      const normalized = (gray[i]+(gray[i]-smooth)*.45-low)*255/range;
+      const value = binary ? (normalized < 126 ? 0 : 255) : normalized;
       const j = i*4;
       image.data[j] = image.data[j+1] = image.data[j+2] = value;
     }
-    const offset = plateArea ? 9 : 0;
-    this.context.putImageData(image,offset,offset);
-    return plateArea;
+    ctx.putImageData(image,padding,padding);
   }
-  async recognize(video, area) {
+  fallback(area) {
+    return {x:area.x+Math.round(area.w*.15),y:area.y+Math.round(area.h*.33),
+      w:Math.max(1,Math.round(area.w*.7)),h:Math.max(1,Math.round(area.h*.34))};
+  }
+  async recognize(source, area, allowFallback = true, skip = () => false) {
     if (this.busy) return null;
     this.busy = true;
+    const start = performance.now();
     let timer;
     try {
+      const detected = this.locator.locate(source,area);
+      if (!detected.length && !allowFallback) return null;
       const worker = await this.load();
-      const start = performance.now();
-      const plateArea = this.prepare(video,area);
-      try {
-        const deadline = new Promise((_,reject) => {
-          this.rejectRecognition = reject;
-          timer = setTimeout(() => reject(new Error('OCR-verwerking duurde te lang.')),12000);
+      const deadline = new Promise((_,reject) => {
+        this.rejectRecognition = reject;
+        timer = setTimeout(() => reject(new Error('OCR-verwerking duurde te lang.')),12000);
+      });
+      const attempt = async (region,binary) => {
+        this.prepare(source,region,binary);
+        const {data} = await worker.recognize(this.canvas,{
+          tessedit_pageseg_mode:region.stacked ? Tesseract.PSM.SINGLE_BLOCK : Tesseract.PSM.SINGLE_LINE
         });
-        const {data} = await Promise.race([worker.recognize(this.canvas),deadline]);
-        const candidates = data.text.trim().split(/\n+/).map(line => PlateValidator.fromOCR(line,Number(data.confidence)||0)).filter(Boolean);
-        if (candidates.length !== 1) return null;
-        return {...candidates[0],area:plateArea || area};
-      } catch (error) {
-        await this.close();
-        throw error;
-      } finally { this.diagnostics.measure('ocr',performance.now()-start); }
+        const text = data.text.trim();
+        const value = region.stacked ? text.replace(/\s+/g,'') : text;
+        const candidate = PlateValidator.fromOCR(value,Number(data.confidence)||0);
+        return candidate ? {...candidate,area:region,detected:!!region.detected} : null;
+      };
+      const readRegions = async () => {
+        let best = null;
+        for (const [index,region] of (detected.length ? detected : [this.fallback(area)]).entries()) {
+          let result = await attempt(region,false);
+          if ((!result || result.score < 80) && index === 0 && region.detected) {
+            const alternative = await attempt(region,true);
+            if (alternative && (!result || alternative.score > result.score+5)) result = alternative;
+          }
+          if (!result || skip(result.plate)) continue;
+          if (!best || result.score > best.score) best = result;
+          if (best.score >= 87) break;
+        }
+        return best;
+      };
+      try { return await Promise.race([readRegions(),deadline]); }
+      catch (error) { await this.close(); throw error; }
+      finally { this.diagnostics.measure('ocr',performance.now()-start); }
     } finally { this.rejectRecognition = null; clearTimeout(timer); this.busy = false; }
   }
   async close() {
@@ -883,6 +977,8 @@ class UIManager {
     this.refreshId = 0;
     this.storageState = 'Onbekend';
     this.scanId = 0;
+    this.scanLookups = new Map();
+    this.rdwRetryAt = 0;
     query('[data-icon]').forEach(element => element.replaceChildren(icon(element.dataset.icon)));
     this.bind();
     this.syncSettings();
@@ -1210,8 +1306,10 @@ class UIManager {
     this.scanId++;
     this.scanAbort?.abort();
     this.scanAbort = null;
+    this.scanLookups.clear();
     this.camera.stop();
     this.gate.previous = null;
+    this.lastFallback = -Infinity;
     this.mode = 'off';
     this.cameraLabel = label;
     this.drawStatus();
@@ -1258,6 +1356,8 @@ class UIManager {
       clearTimeout(this.scanTimer);
       this.scanId++;
       this.scanAbort?.abort();
+      this.scanLookups.clear();
+      this.camera.clearBox();
       this.gate.previous = null;
       this.mode = 'paused';
       this.cameraLabel = 'Scan gepauzeerd';
@@ -1276,31 +1376,44 @@ class UIManager {
   async scan(id) {
     if (id !== this.scanId || this.mode !== 'active') return;
     const signal = this.scanAbort.signal;
+    const started = performance.now();
     let interval = this.config.interval;
     try {
       if (navigator.onLine === false) { interval = Math.max(interval,4000); this.gate.previous = null; return; }
       if (!this.camera.crop || this.camera.video.readyState < 2 || this.ocr.busy) return;
-      const frame = this.config.photos ? this.camera.copyFrame() : null;
+      // Copy once so all OCR attempts and any saved photograph use the same video frame.
+      const frame = this.camera.copyFrame();
+      if (!frame) return;
       const area = this.camera.crop;
-      const candidate = await this.ocr.recognize(frame || this.camera.video,area);
+      const allowFallback = started-this.lastFallback > 1700;
+      if (allowFallback) this.lastFallback = started;
+      const candidate = await this.ocr.recognize(frame,area,allowFallback,plate =>
+        this.scanLookups.has(plate) || (this.config.dedup && Date.now()-(this.gate.seen.get(plate) ?? -Infinity) < this.config.dedupMinutes*60000));
       if (id !== this.scanId) return;
-      if (!this.gate.observe(candidate,this.config)) {
+      if (candidate?.detected) this.camera.showBox(candidate.area);
+      const required = candidate && !candidate.detected ? {...this.config,repeats:Math.max(2,this.config.repeats)} : this.config;
+      const available = this.scanLookups.size < 2 && Date.now() >= this.rdwRetryAt;
+      if (!candidate || !available || !this.gate.observe(candidate,required)) {
+        if (available && candidate?.detected && candidate.score >= Math.max(80,this.config.confidence)) interval = 180;
         if (candidate && !this.latest?.at && !this.latest?.pendingId) {
           this.latest = {plate:candidate.plate,score:candidate.score,model:'Kandidaat · wacht op voldoende zekerheid.'};
           this.drawLatest();
         }
         return;
       }
-      const capture = frame ? () => this.camera.snapshot(candidate.area,frame) : null;
-      await this.scannerLookup(candidate,capture,signal);
-      if (this.latest?.error) interval = Math.max(interval,this.latest.error.includes('beperkt') ? 20000 : 4500);
+      const capture = this.config.photos ? () => this.camera.snapshot(candidate.area,frame) : null;
+      // Keep reading fresh frames while awaiting RDW, with at most two pending lookups.
+      this.scanLookups.set(candidate.plate,signal);
+      this.scannerLookup(candidate,capture,signal).finally(() => {
+        if (this.scanLookups.get(candidate.plate) === signal) this.scanLookups.delete(candidate.plate);
+      });
     } catch (error) {
       if (id === this.scanId) {
         this.stop('Camera gestopt · OCR-fout');
         this.report(error.message);
         this.audio.play('error');
       }
-    } finally { this.scheduleScan(id,interval); }
+    } finally { this.scheduleScan(id,Math.max(120,interval-(performance.now()-started))); }
   }
   async scannerLookup(candidate,capture,signal,scenario) {
     const {plate,score} = candidate;
@@ -1321,6 +1434,7 @@ class UIManager {
       if (signal?.aborted || error.name === 'AbortError') return;
       this.latest = {plate,score,error:error.message,at:Date.now()};
       this.stats.failed++;
+      if (signal && !scenario) this.rdwRetryAt = Date.now()+(error.message.includes('beperkt') ? 20000 : 4500);
       this.diagnostics.error(error.message);
       this.audio.play('error');
     } finally {
