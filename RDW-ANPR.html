@@ -23,7 +23,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 </style>
 </head>
 <body>
-<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.4.0</span></div><span class="pill muted">Technisch prototype</span></div>
+<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.5.0</span></div><span class="pill muted">Technisch prototype</span></div>
 <nav aria-label="Hoofdnavigatie">
 <button data-page="scanner" aria-current="page"><span data-icon="scan"></span>Scanner</button><button data-page="hits"><span data-icon="flag"></span>Hits</button><button data-page="search"><span data-icon="search"></span>Voertuig zoeken</button><button data-page="photos"><span data-icon="photo"></span>Foto’s</button><button data-page="settings"><span data-icon="settings"></span>Instellingen</button>
 </nav></header>
@@ -45,7 +45,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <section id="page-search" hidden><div class="heading"><div><h1>Voertuig zoeken</h1><p class="muted">Bevraag de openbare voertuigregistratie op kenteken.</p></div></div><div class="stack"><form id="lookup-form" class="panel toolbar"><label for="lookup-plate">Kenteken</label><input id="lookup-plate" placeholder="AB-12-CD" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" required><button id="lookup-submit" type="submit" class="primary">Zoek in RDW</button></form><div id="search-out" class="stack" aria-live="polite"></div></div></section>
 <section id="page-photos" hidden><div class="heading"><div><h1>Foto’s</h1><p class="muted">Camerafoto’s en kentekenuitsneden in deze browser.</p></div><span id="photo-usage" class="pill"></span></div><div id="photos-list" class="photos"></div></section>
 <section id="page-settings" hidden><div class="heading"><div><h1>Instellingen</h1><p class="muted">Wijzigingen worden lokaal bewaard.</p></div><button data-go="diagnostics">Technische diagnose</button></div><div class="stack" id="settings-body">
-<div class="panel stack"><h2>Camera</h2><div class="fields"><label>Camera<select data-setting="deviceId" id="camera-choice"><option value="">Automatisch · achtercamera</option></select></label><label>Resolutie<select data-setting="resolution"><option value="640">640 × 360</option><option value="1280">1280 × 720</option><option value="1920">1920 × 1080</option></select></label><label>Zoomfactor<input type="number" min="1" max="10" step=".1" data-setting="zoom"></label><label>Scaninterval (ms)<input type="number" min="500" max="10000" step="100" data-setting="interval"></label></div><p class="muted subtle">Camera’s worden zichtbaar zodra de browser toegang geeft. Camerawijzigingen gelden bij de volgende start.</p></div>
+<div class="panel stack"><h2>Camera</h2><div class="fields"><label>Camera<select data-setting="deviceId" id="camera-choice"><option value="">Automatisch · achtercamera</option></select></label><label>Resolutie<select data-setting="resolution"><option value="640">640 × 360</option><option value="1280">1280 × 720</option><option value="1920">1920 × 1080</option></select></label><label>Zoomfactor<input type="number" min="1" max="10" step=".1" data-setting="zoom"></label><label>Scaninterval (ms)<input type="number" min="150" max="10000" step="10" data-setting="interval"></label></div><p class="muted subtle">Camera’s worden zichtbaar zodra de browser toegang geeft. Camerawijzigingen gelden bij de volgende start.</p></div>
 <div class="panel stack"><h2>Kentekenherkenning</h2><div class="fields"><label>Minimale OCR-betrouwbaarheid (%)<input type="number" min="45" max="100" data-setting="confidence"></label><label>Vereiste overeenkomende herkenningen<input type="number" min="1" max="5" data-setting="repeats"></label><label class="check"><input type="checkbox" data-setting="dedup">Dubbele bevragingen blokkeren</label><label>Blokkeerperiode (minuten)<input type="number" min="1" max="60" data-setting="dedupMinutes"></label></div></div>
 <div class="panel stack"><h2>Signaleringen</h2><div class="fields"><label>Korte APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="shortApk"></label><label>Lange APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="longApk"></label></div><div id="trigger-settings" class="matrix"></div></div>
 <div class="panel stack"><h2>Voertuigregels</h2><p class="muted">Stel een hitregel in met één of meer RDW-kenmerken. Alle gekozen kenmerken moeten overeenkomen. De alfabetische keuzelijsten komen uit RDW Open Data (7 december 2026).</p>
@@ -73,7 +73,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <dialog id="review-dialog"></dialog>
 <script>
 'use strict';
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const $ = id => document.getElementById(id);
 const query = selector => [...document.querySelectorAll(selector)];
 const when = value => new Date(value).toLocaleString('nl-NL');
@@ -121,12 +121,12 @@ const VEHICLE_FIELDS = {
   maximum_trekken_massa_geremd:'Geremd trekgewicht (kg)',maximum_massa_trekken_ongeremd:'Ongeremd trekgewicht (kg)'
 };
 const defaults = () => ({
-  theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:500,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
+  theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:220,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
   shortApk:7,longApk:30,layoutRules:[],sound:true,volume:45,gps:false,photos:false,retention:14,test:false,
   triggers:Object.fromEntries(Object.entries(TRIGGERS).map(([id,[,,priority,tone,hit]]) =>
     [id,{enabled:true,show:true,audio:id !== 'clear',tone,hit,photo:false,priority}]))
 });
-const bounds = {zoom:[1,10],interval:[500,10000],confidence:[45,100],repeats:[1,5],dedupMinutes:[1,60],
+const bounds = {zoom:[1,10],interval:[150,10000],confidence:[45,100],repeats:[1,5],dedupMinutes:[1,60],
   shortApk:[1,365],longApk:[1,365],volume:[0,100],retention:[1,90]};
 const options = {theme:['dark','light','auto'],resolution:[640,1280,1920],priority:PRIORITIES,tone:Object.keys(SOUNDS)};
 const SETTING_KEY = 'rdw-anpr-1-settings';
@@ -136,7 +136,12 @@ class SettingsManager {
     this.value = defaults();
     try {
       const raw = JSON.parse(localStorage.getItem(SETTING_KEY) || '{}');
-      for (const key of Object.keys(this.value)) if (key !== 'triggers' && key !== 'layoutRules') this.set(key, key === 'interval' && raw?.interval === 1500 && !raw?.version ? 500 : raw?.[key], false);
+      for (const key of Object.keys(this.value)) {
+        if (key === 'triggers' || key === 'layoutRules') continue;
+        const oldDefault = key === 'interval' && raw?.version !== VERSION &&
+          (raw?.interval === 500 || (!raw?.version && raw?.interval === 1500));
+        this.set(key,oldDefault ? defaults().interval : raw?.[key],false);
+      }
       this.setRules(raw?.layoutRules,false);
       for (const [id, settings] of Object.entries(this.value.triggers)) {
         for (const key of Object.keys(settings)) this.trigger(id, key, raw?.triggers?.[id]?.[key], false);
@@ -426,7 +431,7 @@ class CameraManager {
     this.stop();
     const generation = this.generation;
     if (!isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('Camera vereist HTTPS of localhost en een ondersteunde browser.');
-    const video = {width:{ideal:settings.resolution},height:{ideal:Math.round(settings.resolution * 9/16)},frameRate:{ideal:24,max:30}};
+    const video = {width:{ideal:settings.resolution},height:{ideal:Math.round(settings.resolution * 9/16)},frameRate:{ideal:30,max:30}};
     if (deviceId) video.deviceId = {exact:deviceId};
     else video.facingMode = {ideal:'environment'};
     const stream = await navigator.mediaDevices.getUserMedia({video,audio:false});
@@ -448,6 +453,7 @@ class CameraManager {
     try {
       await this.video.play();
       if (generation !== this.generation) return false;
+      await this.updateCameraControls();
       await this.setZoom(settings.zoom);
       await this.list();
       return generation === this.generation;
@@ -457,12 +463,25 @@ class CameraManager {
       throw error;
     }
   }
+  async updateCameraControls(controls = {}) {
+    const track = this.track;
+    if (!track?.applyConstraints) return;
+    const available = this.capabilities;
+    const automatic = {};
+    for (const key of ['focusMode','exposureMode']) {
+      if (available[key]?.includes?.('continuous')) automatic[key] = 'continuous';
+    }
+    const requested = {...automatic,...controls};
+    if (Object.keys(requested).length) await track.applyConstraints({advanced:[requested]}).catch(() => {
+      if (Object.keys(controls).length) return track.applyConstraints({advanced:[controls]});
+    });
+  }
   async setZoom(value) {
     const cap = this.capabilities.zoom;
     if (cap && this.track) {
       const zoom = Math.min(cap.max, Math.max(cap.min, value));
       try {
-        await this.track.applyConstraints({advanced:[{zoom, ...(this.torch ? {torch:true} : {})}]});
+        await this.updateCameraControls({zoom,...(this.torch ? {torch:true} : {})});
         if (Math.abs((this.track?.getSettings().zoom ?? -1) - zoom) < Math.max(.02, cap.step || 0)) value = 1;
       } catch { /* Fall back to the local crop. */ }
     }
@@ -472,7 +491,7 @@ class CameraManager {
   async toggleTorch() {
     if (!this.capabilities.torch) return;
     const zoom = this.track.getSettings().zoom;
-    await this.track.applyConstraints({advanced:[{torch:!this.torch,...(zoom !== undefined ? {zoom} : {})}]});
+    await this.updateCameraControls({torch:!this.torch,...(zoom !== undefined ? {zoom} : {})});
     this.torch = !this.torch;
   }
   layout() {
@@ -514,11 +533,11 @@ class CameraManager {
     this.crop = null;
     this.torch = false;
   }
-  copyFrame() {
+  copyFrame(frame = document.createElement('canvas')) {
     const w = this.video.videoWidth,h = this.video.videoHeight;
     if (!this.track || !w || !h) return null;
-    const frame = document.createElement('canvas');
-    frame.width = w; frame.height = h;
+    if (frame.width !== w) frame.width = w;
+    if (frame.height !== h) frame.height = h;
     frame.getContext('2d').drawImage(this.video,0,0);
     return frame;
   }
@@ -552,11 +571,16 @@ class PlateLocator {
     if (this.canvas.height !== h) this.canvas.height = h;
     this.context.drawImage(source,area.x,area.y,area.w,area.h,0,0,w,h);
     const pixels = this.context.getImageData(0,0,w,h).data;
-    const mask = new Uint8Array(w*h), queue = new Int32Array(w*h);
+    if (this.mask?.length !== w*h) {
+      this.mask = new Uint8Array(w*h);
+      this.queue = new Int32Array(w*h);
+    }
+    const {mask,queue} = this;
+    mask.fill(0);
     for (let i=0;i<mask.length;i++) {
       const j = i*4, r = pixels[j], g = pixels[j+1], b = pixels[j+2];
-      if (r >= 66 && g >= 50 && r >= g*.91 && g >= r*.48 &&
-          r-b >= Math.max(24,r*.22) && g-b >= Math.max(13,g*.15)) mask[i] = 1;
+      if (r >= 54 && g >= 43 && r >= g*.92 && g >= r*.51 &&
+          r-b >= Math.max(20,r*.20) && g-b >= Math.max(11,g*.14)) mask[i] = 1;
     }
     // Close narrow splits caused by glare, bolts or dark character strokes.
     for (let y=0;y<h;y++) {
@@ -667,13 +691,11 @@ class OCREngine {
   }
   prepare(source,region,binary = false) {
     const width = region.textW || region.w, height = region.textH || region.h;
-    const scale = Math.min(420/width,region.stacked ? 160/height : 105/height);
+    const scale = Math.min(384/width,region.stacked ? 150/height : 96/height);
     const w = Math.max(1,Math.round(width*scale)), h = Math.max(1,Math.round(height*scale));
     const padding = 12;
     this.canvas.width = w+padding*2; this.canvas.height = h+padding*2;
     const ctx = this.context;
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0,0,this.canvas.width,this.canvas.height);
     ctx.save();
     ctx.beginPath(); ctx.rect(padding,padding,w,h); ctx.clip();
     ctx.translate(padding+w/2,padding+h/2);
@@ -696,16 +718,48 @@ class OCREngine {
       }
       return 255;
     };
-    const low = percentile(.09), high = percentile(.87), range = Math.max(35,high-low);
-    for (let i=0;i<gray.length;i++) {
-      const inside = i >= w && i < gray.length-w && i%w !== 0 && i%w !== w-1;
-      const smooth = inside ? (gray[i-1]+gray[i+1]+gray[i-w]+gray[i+w])/4 : gray[i];
-      const normalized = (gray[i]+(gray[i]-smooth)*.45-low)*255/range;
-      const value = binary ? (normalized < 126 ? 0 : 255) : normalized;
-      const j = i*4;
-      image.data[j] = image.data[j+1] = image.data[j+2] = value;
+    const low = percentile(.09), high = percentile(.87), range = Math.max(28,high-low);
+    const stride = w+1;
+    const integral = binary ? new Uint32Array(stride*(h+1)) : null;
+    if (integral) {
+      for (let y=0;y<h;y++) {
+        let sum = 0;
+        for (let x=0;x<w;x++) {
+          sum += gray[y*w+x];
+          integral[(y+1)*stride+x+1] = sum+integral[y*stride+x+1];
+        }
+      }
     }
-    ctx.putImageData(image,padding,padding);
+    const radius = Math.max(6,Math.round(h*.16));
+    // Send an uncompressed grayscale BMP directly to Leptonica, avoiding canvas PNG encoding.
+    const outW = w+padding*2, outH = h+padding*2, rowBytes = Math.ceil(outW/4)*4;
+    const offset = 54+256*4;
+    const bytes = new Uint8Array(offset+rowBytes*outH);
+    const header = new DataView(bytes.buffer);
+    header.setUint16(0,0x4d42,true); header.setUint32(2,bytes.length,true); header.setUint32(10,offset,true);
+    header.setUint32(14,40,true); header.setInt32(18,outW,true); header.setInt32(22,outH,true);
+    header.setUint16(26,1,true); header.setUint16(28,8,true);
+    header.setUint32(34,rowBytes*outH,true); header.setUint32(46,256,true);
+    for (let value=0;value<256;value++) bytes.fill(value,54+value*4,57+value*4);
+    bytes.fill(255,offset);
+    for (let y=0;y<h;y++) {
+      const destination = offset+(outH-1-y-padding)*rowBytes+padding;
+      const top = Math.max(0,y-radius), bottom = Math.min(h,y+radius+1);
+      for (let x=0;x<w;x++) {
+        const i = y*w+x;
+        const inside = y>0 && y<h-1 && x>0 && x<w-1;
+        const smooth = inside ? (gray[i-1]+gray[i+1]+gray[i-w]+gray[i+w])/4 : gray[i];
+        const sharpened = gray[i]+(gray[i]-smooth)*.45;
+        if (integral) {
+          const left = Math.max(0,x-radius), right = Math.min(w,x+radius+1);
+          const sum = integral[bottom*stride+right]-integral[top*stride+right]-
+            integral[bottom*stride+left]+integral[top*stride+left];
+          const localMean = sum/((right-left)*(bottom-top));
+          bytes[destination+x] = sharpened < localMean-Math.max(7,range*.13) ? 0 : 255;
+        } else bytes[destination+x] = Math.max(0,Math.min(255,Math.round((sharpened-low)*255/range)));
+      }
+    }
+    return bytes;
   }
   fallback(area) {
     return {x:area.x+Math.round(area.w*.15),y:area.y+Math.round(area.h*.33),
@@ -725,8 +779,8 @@ class OCREngine {
         timer = setTimeout(() => reject(new Error('OCR-verwerking duurde te lang.')),12000);
       });
       const attempt = async (region,binary) => {
-        this.prepare(source,region,binary);
-        const {data} = await worker.recognize(this.canvas,{
+        const image = this.prepare(source,region,binary);
+        const {data} = await worker.recognize(image,{
           tessedit_pageseg_mode:region.stacked ? Tesseract.PSM.SINGLE_BLOCK : Tesseract.PSM.SINGLE_LINE
         });
         const text = data.text.trim();
@@ -875,10 +929,13 @@ class RecognitionGate {
     }
     const previous = this.observations.get(candidate.plate);
     const count = (previous?.count || 0)+1;
+    const exact = (previous?.exact || 0)+(candidate.corrected ? 0 : 1);
     if (this.observations.size >= 24 && !previous) this.observations.delete(this.observations.keys().next().value);
-    this.observations.set(candidate.plate,{count,at:now});
+    this.observations.set(candidate.plate,{count,exact,at:now});
     for (const [plate,at] of this.seen) if (now-at >= settings.dedupMinutes*60000) this.seen.delete(plate);
-    if (count < Math.max(settings.repeats,candidate.corrected ? 3 : 1)) return false;
+    const exactConfirmed = !candidate.corrected && exact >= settings.repeats;
+    const correctionConfirmed = exact < count && count >= Math.max(3,settings.repeats);
+    if (!exactConfirmed && !correctionConfirmed) return false;
     if (settings.dedup && this.seen.has(candidate.plate)) return false;
     this.observations.delete(candidate.plate);
     return true;
@@ -1339,6 +1396,8 @@ class UIManager {
     this.camera.stop();
     this.gate.reset();
     this.lastFallback = -Infinity;
+    this.lastFrameTime = -1;
+    this.scanCanvas = null;
     this.mode = 'off';
     this.cameraLabel = label;
     this.drawStatus();
@@ -1440,8 +1499,12 @@ class UIManager {
     try {
       if (navigator.onLine === false) { interval = Math.max(interval,4000); this.gate.reset(); return; }
       if (!this.camera.crop || this.camera.video.readyState < 2 || this.ocr.busy) return;
-      // Copy once so all OCR attempts and any saved photograph use the same video frame.
-      const frame = this.camera.copyFrame();
+      // Count distinct video frames and retain an immutable copy only for optional photos.
+      const timestamp = this.camera.video.currentTime;
+      if (timestamp === this.lastFrameTime) return;
+      this.lastFrameTime = timestamp;
+      const reusable = this.config.photos ? undefined : (this.scanCanvas ||= document.createElement('canvas'));
+      const frame = this.camera.copyFrame(reusable);
       if (!frame) return;
       const area = this.camera.crop;
       const allowFallback = started-this.lastFallback > 1700;
@@ -1453,7 +1516,7 @@ class UIManager {
       const required = candidate && !candidate.detected ? {...this.config,repeats:Math.max(2,this.config.repeats)} : this.config;
       const available = this.scanLookups.size < 2 && Date.now() >= this.rdwRetryAt;
       if (!candidate || !available || !this.gate.observe(candidate,required)) {
-        if (available && candidate?.detected && candidate.score >= Math.max(80,this.config.confidence)) interval = 180;
+        if (available && candidate?.detected && candidate.score >= this.config.confidence) interval = 90;
         if (candidate && !this.latest?.at && !this.latest?.pendingId) {
           this.latest = {plate:candidate.plate,score:candidate.score,model:'Kandidaat · wacht op voldoende zekerheid.'};
           this.drawLatest();
@@ -1472,7 +1535,7 @@ class UIManager {
         this.report(error.message);
         this.audio.play('error');
       }
-    } finally { this.scheduleScan(id,Math.max(120,interval-(performance.now()-started))); }
+    } finally { this.scheduleScan(id,Math.max(45,interval-(performance.now()-started))); }
   }
   async scannerLookup(candidate,capture,signal,scenario) {
     const {plate,score} = candidate;
