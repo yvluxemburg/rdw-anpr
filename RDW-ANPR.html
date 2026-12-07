@@ -17,7 +17,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 </style>
 </head>
 <body>
-<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.0.0</span></div><span class="pill muted">Technisch prototype</span></div>
+<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.1.0</span></div><span class="pill muted">Technisch prototype</span></div>
 <nav aria-label="Hoofdnavigatie">
 <button data-page="scanner" aria-current="page"><span data-icon="scan"></span>Scanner</button><button data-page="hits"><span data-icon="flag"></span>Hits</button><button data-page="search"><span data-icon="search"></span>Voertuig zoeken</button><button data-page="photos"><span data-icon="photo"></span>Foto’s</button><button data-page="settings"><span data-icon="settings"></span>Instellingen</button>
 </nav></header>
@@ -42,6 +42,21 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <div class="panel stack"><h2>Camera</h2><div class="fields"><label>Camera<select data-setting="deviceId" id="camera-choice"><option value="">Automatisch · achtercamera</option></select></label><label>Resolutie<select data-setting="resolution"><option value="640">640 × 360</option><option value="1280">1280 × 720</option><option value="1920">1920 × 1080</option></select></label><label>Zoomfactor<input type="number" min="1" max="10" step=".1" data-setting="zoom"></label><label>Scaninterval (ms)<input type="number" min="500" max="10000" step="100" data-setting="interval"></label></div><p class="muted subtle">Camera’s worden zichtbaar zodra de browser toegang geeft. Camerawijzigingen gelden bij de volgende start.</p></div>
 <div class="panel stack"><h2>Kentekenherkenning</h2><div class="fields"><label>Minimale OCR-betrouwbaarheid (%)<input type="number" min="45" max="100" data-setting="confidence"></label><label>Vereiste overeenkomende herkenningen<input type="number" min="1" max="5" data-setting="repeats"></label><label class="check"><input type="checkbox" data-setting="dedup">Dubbele bevragingen blokkeren</label><label>Blokkeerperiode (minuten)<input type="number" min="1" max="60" data-setting="dedupMinutes"></label></div></div>
 <div class="panel stack"><h2>Signaleringen</h2><div class="fields"><label>Korte APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="shortApk"></label><label>Lange APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="longApk"></label></div><div id="trigger-settings" class="matrix"></div></div>
+<div class="panel stack"><h2>Voertuigregels</h2><p class="muted">Laat een hit voorstellen op basis van de geregistreerde RDW-inrichting. Alle ingevulde voorwaarden van een regel moeten overeenkomen. Een ontbrekend veld telt niet mee als overeenkomst.</p>
+<div id="layout-rules" class="records"></div>
+<form id="layout-form" class="stack"><h3 id="layout-heading">Nieuwe voertuigregel</h3><div class="fields">
+<label>Naam<input id="layout-name" maxlength="60" placeholder="Vrachtwagen met gesloten opbouw"></label>
+<label>Inrichting<input id="layout-value" list="layout-examples" maxlength="120" placeholder="gesloten opbouw" required></label>
+<datalist id="layout-examples"><option value="gesloten opbouw"><option value="open laadvloer"><option value="opleggertrekker"><option value="containercarrier"><option value="kraanwagen"><option value="voertuig met haakarm"><option value="huifopbouw"></datalist>
+<label>Vergelijking<select id="layout-match"><option value="exact">Exacte inrichting</option><option value="contains">Inrichting bevat de tekst</option></select></label>
+<label>Voertuigsoort (optioneel)<input id="layout-kind" list="layout-kinds" maxlength="60" placeholder="Alle voertuigsoorten"></label>
+<datalist id="layout-kinds"><option value="Bedrijfsauto"><option value="Personenauto"><option value="Aanhangwagen"><option value="Oplegger"><option value="Bus"></datalist>
+<label>EU-voertuigcategorie (optioneel)<input id="layout-category" list="layout-categories" maxlength="20" placeholder="Alle categorieën"></label>
+<datalist id="layout-categories"><option value="N1" label="Lichte bedrijfsauto"><option value="N2" label="Middelzware bedrijfsauto"><option value="N3" label="Zware bedrijfsauto"></datalist>
+<label>Prioriteit<select id="layout-priority"><option>Laag</option><option selected>Middel</option><option>Hoog</option></select></label>
+<label class="check"><input type="checkbox" id="layout-enabled" checked>Regel actief</label>
+</div><div class="toolbar"><button type="submit" class="primary">Regel opslaan</button><button type="button" id="layout-reset" hidden>Annuleren</button></div>
+<p class="muted subtle">Voorbeeld voor een zware vrachtwagen: inrichting ‘gesloten opbouw’, voertuigsoort ‘Bedrijfsauto’ en categorie ‘N3’. Voeg voor N2 een tweede regel toe. Probeer je regel in testmodus met QQ-07-QQ.</p></form></div>
 <div class="panel stack"><h2>Geluid</h2><div class="fields"><label class="check"><input type="checkbox" data-setting="sound">Geluid inschakelen</label><label>Volume<input type="range" min="0" max="100" data-setting="volume"></label></div><div id="sound-tests" class="toolbar"></div></div>
 <div class="panel stack"><h2>Opslag en privacy</h2><div class="fields"><label class="check"><input type="checkbox" data-setting="photos">Foto-optie bij bevestiging</label><label class="check"><input type="checkbox" data-setting="gps">GPS-optie bij bevestiging</label><label>Bewaartermijn (dagen)<input type="number" min="1" max="90" data-setting="retention"></label></div><p id="storage-usage" class="muted"></p><div class="toolbar"><button id="delete-photos" class="danger">Alle foto’s verwijderen</button><button id="delete-hits" class="danger">Alle hits verwijderen</button><button id="delete-all" class="danger">Alle applicatiegegevens verwijderen</button></div><p class="muted">Foto’s, GPS en kentekens kunnen persoonsgegevens bevatten. Camerabeelden blijven op dit apparaat. Bij een echte bevraging gaat het kenteken naar RDW Open Data. Browseropslag is geen beveiligde operationele gegevensomgeving. Laat vóór operationeel gebruik de juridische en organisatorische voorwaarden beoordelen, waaronder de toepasselijkheid van AVG of Wpg.</p></div>
 <div class="panel stack"><h2>Weergave</h2><div class="fields"><label>Kleurmodus<select data-setting="theme"><option value="dark">Donker</option><option value="light">Licht</option><option value="auto">Automatisch</option></select></label></div></div></div></section>
@@ -52,7 +67,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <dialog id="review-dialog"></dialog>
 <script>
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const $ = id => document.getElementById(id);
 const query = selector => [...document.querySelectorAll(selector)];
 const when = value => new Date(value).toLocaleString('nl-NL');
@@ -99,7 +114,7 @@ const VEHICLE_FIELDS = {
 };
 const defaults = () => ({
   theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:1500,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
-  shortApk:7,longApk:30,sound:true,volume:45,gps:false,photos:false,retention:14,test:false,
+  shortApk:7,longApk:30,layoutRules:[],sound:true,volume:45,gps:false,photos:false,retention:14,test:false,
   triggers:Object.fromEntries(Object.entries(TRIGGERS).map(([id,[,,priority,tone,hit]]) =>
     [id,{enabled:true,show:true,audio:id !== 'clear',tone,hit,photo:false,priority}]))
 });
@@ -113,7 +128,8 @@ class SettingsManager {
     this.value = defaults();
     try {
       const raw = JSON.parse(localStorage.getItem(SETTING_KEY) || '{}');
-      for (const key of Object.keys(this.value)) if (key !== 'triggers') this.set(key, raw?.[key], false);
+      for (const key of Object.keys(this.value)) if (key !== 'triggers' && key !== 'layoutRules') this.set(key, raw?.[key], false);
+      this.setRules(raw?.layoutRules,false);
       for (const [id, settings] of Object.entries(this.value.triggers)) {
         for (const key of Object.keys(settings)) this.trigger(id, key, raw?.triggers?.[id]?.[key], false);
       }
@@ -136,6 +152,11 @@ class SettingsManager {
     const entry = this.value.triggers[id];
     if (!entry || typeof entry[key] !== typeof value || (options[key] && !options[key].includes(value))) return;
     entry[key] = value;
+    if (persist) this.save();
+  }
+  setRules(rules,persist = true) {
+    if (!Array.isArray(rules)) return;
+    this.value.layoutRules = rules.map(rule => VehicleRule.clean(rule)).filter(Boolean).slice(0,20);
     if (persist) this.save();
   }
   save() { localStorage.setItem(SETTING_KEY, JSON.stringify(this.value)); }
@@ -271,10 +292,43 @@ class RDWClient {
   probe() { return this.schedule(() => this.request({$select:'voertuigsoort',$limit:'1'})); }
 }
 
+class VehicleRule {
+  static normalize(value) {
+    return plain(value).normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('nl-NL');
+  }
+  static clean(rule) {
+    if (!rule || typeof rule !== 'object') return null;
+    const layout = plain(rule.layout).trim().slice(0,120), id = plain(rule.id);
+    if (!layout || !/^[\w-]{1,60}$/.test(id)) return null;
+    return {
+      id,layout,name:plain(rule.name).trim().slice(0,60) || layout,
+      kind:plain(rule.kind).trim().slice(0,60),category:plain(rule.category).trim().toUpperCase().slice(0,20),
+      match:rule.match === 'contains' ? 'contains' : 'exact',
+      priority:PRIORITIES.includes(rule.priority) ? rule.priority : 'Middel',enabled:rule.enabled === true
+    };
+  }
+  static evaluate(vehicle,rules) {
+    if (!vehicle) return [];
+    const layout = this.normalize(vehicle.inrichting);
+    if (!layout || ['n.v.t.','niet geregistreerd','onbekend','geen verstrekking in open data'].includes(layout)) return [];
+    const kind = this.normalize(vehicle.voertuigsoort), category = this.normalize(vehicle.europese_voertuigcategorie);
+    return rules.filter(rule => {
+      if (!rule.enabled || (rule.kind && this.normalize(rule.kind) !== kind) ||
+        (rule.category && this.normalize(rule.category) !== category)) return false;
+      const expected = this.normalize(rule.layout);
+      return Boolean(expected) && (rule.match === 'contains' ? layout.includes(expected) : layout === expected);
+    }).map(rule => ({
+      id:'layout:'+rule.id,label:'Voertuigregel: '+rule.name+' · '+vehicle.inrichting, color:'blue',
+      priority:rule.priority,show:true,hit:true,photo:false,audio:false
+    }));
+  }
+}
+
 class AlertEngine {
   static evaluate(vehicle, settings, today = dayKey()) {
     const triggers = [];
     const missing = [];
+    const layoutAlerts = VehicleRule.evaluate(vehicle, settings.layoutRules || []);
     if (!vehicle) triggers.push('unknown');
     else {
       const checks = [
@@ -298,13 +352,13 @@ class AlertEngine {
           if (days <= settings.longApk) triggers.push('later');
         }
       }
-      if (!triggers.length && !missing.length) triggers.push('clear');
+      if (!triggers.length && !missing.length && !layoutAlerts.length) triggers.push('clear');
     }
     const alerts = triggers.filter(id => settings.triggers[id].enabled).map(id => ({
       id,label:id === 'soon' ? 'APK verloopt binnen ' + settings.shortApk + ' dagen' :
         id === 'later' ? 'APK verloopt binnen ' + settings.longApk + ' dagen' : TRIGGERS[id][0],
       color:TRIGGERS[id][1],...settings.triggers[id]
-    })).sort((a,b) => PRIORITIES.indexOf(b.priority) - PRIORITIES.indexOf(a.priority));
+    })).concat(layoutAlerts).sort((a,b) => PRIORITIES.indexOf(b.priority) - PRIORITIES.indexOf(a.priority));
     return {alerts,missing};
   }
 }
@@ -780,7 +834,8 @@ const CASES = {
   clear:['QQ03QQ','Geen afwijkingen',{apk:400}],
   unknown:['QQ04QQ','Onbekend kenteken',null],
   missing:['QQ05QQ','Ontbrekende gegevens',{apk:null,wam_verzekerd:''}],
-  fault:['QQ06QQ','Technische fout',false]
+  fault:['QQ06QQ','Technische fout',false],
+  truck:['QQ07QQ','N3-vrachtwagen met gesloten opbouw',{apk:400,voertuigsoort:'Bedrijfsauto',europese_voertuigcategorie:'N3',inrichting:'gesloten opbouw',handelsbenaming:'Fictieve vrachtwagen'}]
 };
 function simulated(key,settings) {
   const [plate,,scenario] = CASES[key];
@@ -880,7 +935,9 @@ class UIManager {
       finally { $('probe-ocr').disabled = false; this.drawDiagnostics(); }
     };
     query('#filters input, #filters select').forEach(element => element.oninput = () => this.drawHits());
-    $('filter-type').replaceChildren(option('','Alle'),...Object.entries(TRIGGERS).map(([id,[label]]) => option(id,label)));
+    $('filter-type').replaceChildren(option('','Alle'),option('layout','Voertuigregels'),...Object.entries(TRIGGERS).map(([id,[label]]) => option(id,label)));
+    $('layout-form').onsubmit = event => { event.preventDefault(); this.saveVehicleRule(); };
+    $('layout-reset').onclick = () => this.editVehicleRule();
     $('simulation').replaceChildren(...Object.entries(CASES).map(([id,[,label]]) => option(id,label)));
     $('sound-tests').replaceChildren(...Object.entries(SOUNDS).map(([tone,label]) =>
       button(label,async () => { await this.audio.unlock(); this.audio.play(tone,true); })));
@@ -941,6 +998,7 @@ class UIManager {
     });
     $('test-banner').hidden = $('test-console').hidden = !this.config.test;
     this.drawTriggerSettings();
+    this.drawVehicleRules();
   }
   changeSetting(element) {
     const key = element.dataset.setting;
@@ -993,6 +1051,55 @@ class UIManager {
       body.append(row);
     }
     $('trigger-settings').replaceChildren(table);
+  }
+  editVehicleRule(rule) {
+    this.editingRuleId = rule?.id;
+    $('layout-form').reset();
+    $('layout-heading').textContent = rule ? 'Voertuigregel bewerken' : 'Nieuwe voertuigregel';
+    $('layout-reset').hidden = !rule;
+    if (!rule) return;
+    for (const [field,key] of [['name','name'],['value','layout'],['match','match'],['kind','kind'],['category','category'],['priority','priority']]) {
+      $('layout-'+field).value = rule[key];
+    }
+    $('layout-enabled').checked = rule.enabled;
+    $('layout-name').focus();
+  }
+  saveVehicleRule() {
+    const current = this.config.layoutRules;
+    if (!this.editingRuleId && current.length >= 20) { this.feedback('Er zijn maximaal 20 voertuigregels mogelijk.'); return; }
+    const rule = VehicleRule.clean({id:this.editingRuleId || identified(),name:$('layout-name').value,
+      layout:$('layout-value').value,match:$('layout-match').value,kind:$('layout-kind').value,
+      category:$('layout-category').value,priority:$('layout-priority').value,enabled:$('layout-enabled').checked});
+    if (!rule) { this.feedback('Vul de inrichting in.'); return; }
+    const updated = this.editingRuleId ? current.map(item => item.id === rule.id ? rule : item) : [...current,rule];
+    this.updateVehicleRules(updated);
+    this.editVehicleRule();
+  }
+  updateVehicleRules(rules) {
+    try { this.settings.setRules(rules); }
+    catch { this.report('Voertuigregels konden niet duurzaam worden opgeslagen.'); }
+    this.drawVehicleRules();
+  }
+  drawVehicleRules() {
+    const items = this.config.layoutRules.map(rule => {
+      const row = node('div',undefined,'record stack');
+      const heading = node('div',undefined,'row');
+      const active = checkbox('Actief',rule.enabled);
+      active.input.setAttribute('aria-label','Regel actief: '+rule.name);
+      active.input.onchange = () => this.updateVehicleRules(this.config.layoutRules.map(item =>
+        item.id === rule.id ? {...item,enabled:active.input.checked} : item));
+      heading.append(node('strong',rule.name),node('span',rule.priority,'pill muted'),active.wrapper);
+      const criteria = [rule.match === 'contains' ? 'Inrichting bevat '+rule.layout : 'Inrichting is '+rule.layout,
+        rule.kind,rule.category].filter(Boolean).join(' · ');
+      const actions = node('div',undefined,'toolbar');
+      actions.append(button('Bewerken',() => this.editVehicleRule(rule)),button('Verwijderen',() => {
+        if (this.editingRuleId === rule.id) this.editVehicleRule();
+        this.updateVehicleRules(this.config.layoutRules.filter(item => item.id !== rule.id));
+      },'danger'));
+      row.append(heading,node('p',criteria,'muted subtle'),actions);
+      return row;
+    });
+    $('layout-rules').replaceChildren(...(items.length ? items : [node('p','Nog geen voertuigregels ingesteld.','muted')]));
   }
   drawStatus() {
     const status = this.config.test ? 'Simulatie' : this.cameraLabel || 'Camera uit';
@@ -1217,7 +1324,7 @@ class UIManager {
     try {
       const test = this.config.test;
       const scenario = Object.keys(CASES).find(key => CASES[key][0] === plate);
-      if (test && !scenario) throw new Error('Gebruik in testmodus een fictief kenteken van QQ-00-QQ t/m QQ-06-QQ.');
+      if (test && !scenario) throw new Error('Gebruik in testmodus een fictief kenteken van QQ-00-QQ t/m QQ-07-QQ.');
       const response = test ? simulated(scenario,this.config) : await this.rdw.lookup(plate,signal);
       if (signal.aborted) return;
       const {vehicle,at,cached} = response;
@@ -1386,7 +1493,7 @@ class UIManager {
     const date = $('filter-date').value, plate = PlateValidator.normalize($('filter-plate').value),
       type = $('filter-type').value, priority = $('filter-priority').value, status = $('filter-status').value;
     const filtered = all.filter(hit => (!date || dayKey(new Date(hit.at)) === date) &&
-      (!plate || hit.plate.includes(plate)) && (!type || hit.alerts.some(alert => alert.id === type)) &&
+      (!plate || hit.plate.includes(plate)) && (!type || hit.alerts.some(alert => type === 'layout' ? alert.id.startsWith('layout:') : alert.id === type)) &&
       (!priority || hit.priority === priority) && (!status || hit.status === status || (status === 'open' && hit.status === 'pending')));
     $('hits-list').replaceChildren(...(filtered.length ? filtered.map(hit => this.record(hit)) : [node('p','Geen hits voor deze selectie.','panel muted')]));
     this.exportButtons();
@@ -1499,7 +1606,7 @@ class UIManager {
         this.stop(); this.clearSearch();
         this.rdw.cache.clear(); this.gate = new RecognitionGate(); this.stats = emptyStats();
         await this.ocr.close();
-        this.settings.clear(); this.syncSettings(); this.drawStats(); this.drawStatus();
+        this.settings.clear(); this.editVehicleRule(); this.syncSettings(); this.drawStats(); this.drawStatus();
       }
       await this.refresh();
       this.feedback('Lokale gegevens verwijderd.');
@@ -1553,6 +1660,8 @@ new UIManager();
 </script>
 </body>
 </html>
+
+
 
 
 
