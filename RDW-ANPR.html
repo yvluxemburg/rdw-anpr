@@ -23,7 +23,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 </style>
 </head>
 <body>
-<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.5.0</span></div><span class="pill muted">Technisch prototype</span></div>
+<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.6.0</span></div><span class="pill muted">Technisch prototype</span></div>
 <nav aria-label="Hoofdnavigatie">
 <button data-page="scanner" aria-current="page"><span data-icon="scan"></span>Scanner</button><button data-page="hits"><span data-icon="flag"></span>Hits</button><button data-page="search"><span data-icon="search"></span>Voertuig zoeken</button><button data-page="photos"><span data-icon="photo"></span>Foto’s</button><button data-page="settings"><span data-icon="settings"></span>Instellingen</button>
 </nav></header>
@@ -46,7 +46,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <section id="page-photos" hidden><div class="heading"><div><h1>Foto’s</h1><p class="muted">Camerafoto’s en kentekenuitsneden in deze browser.</p></div><span id="photo-usage" class="pill"></span></div><div id="photos-list" class="photos"></div></section>
 <section id="page-settings" hidden><div class="heading"><div><h1>Instellingen</h1><p class="muted">Wijzigingen worden lokaal bewaard.</p></div><button data-go="diagnostics">Technische diagnose</button></div><div class="stack" id="settings-body">
 <div class="panel stack"><h2>Camera</h2><div class="fields"><label>Camera<select data-setting="deviceId" id="camera-choice"><option value="">Automatisch · achtercamera</option></select></label><label>Resolutie<select data-setting="resolution"><option value="640">640 × 360</option><option value="1280">1280 × 720</option><option value="1920">1920 × 1080</option></select></label><label>Zoomfactor<input type="number" min="1" max="10" step=".1" data-setting="zoom"></label><label>Scaninterval (ms)<input type="number" min="150" max="10000" step="10" data-setting="interval"></label></div><p class="muted subtle">Camera’s worden zichtbaar zodra de browser toegang geeft. Camerawijzigingen gelden bij de volgende start.</p></div>
-<div class="panel stack"><h2>Kentekenherkenning</h2><div class="fields"><label>Minimale OCR-betrouwbaarheid (%)<input type="number" min="45" max="100" data-setting="confidence"></label><label>Vereiste overeenkomende herkenningen<input type="number" min="1" max="5" data-setting="repeats"></label><label class="check"><input type="checkbox" data-setting="dedup">Dubbele bevragingen blokkeren</label><label>Blokkeerperiode (minuten)<input type="number" min="1" max="60" data-setting="dedupMinutes"></label></div></div>
+<div class="panel stack"><h2>Kentekenherkenning</h2><div class="fields"><label>OCR-drempel voor hitbeoordeling (%)<input type="number" min="45" max="100" data-setting="confidence"></label><label>OCR-drempel voor RDW-opzoeking (%)<input type="number" min="20" max="100" data-setting="lookupConfidence"></label><label>Vereiste overeenkomende herkenningen<input type="number" min="1" max="5" data-setting="repeats"></label><label class="check"><input type="checkbox" data-setting="dedup">Dubbele bevragingen blokkeren</label><label>Blokkeerperiode (minuten)<input type="number" min="1" max="60" data-setting="dedupMinutes"></label></div><p class="muted subtle">Bij de lagere drempel zoekt RDW op basis van één rechtstreeks gelezen kenteken op een gedetecteerde plaat. De uitslag is voorlopig tot de scanner het kenteken voldoende bevestigt of je het zelf controleert.</p></div>
 <div class="panel stack"><h2>Signaleringen</h2><div class="fields"><label>Korte APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="shortApk"></label><label>Lange APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="longApk"></label></div><div id="trigger-settings" class="matrix"></div></div>
 <div class="panel stack"><h2>Voertuigregels</h2><p class="muted">Stel een hitregel in met één of meer RDW-kenmerken. Alle gekozen kenmerken moeten overeenkomen. De alfabetische keuzelijsten komen uit RDW Open Data (7 december 2026).</p>
 <div id="layout-rules" class="records"></div>
@@ -73,7 +73,7 @@ header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,mai
 <dialog id="review-dialog"></dialog>
 <script>
 'use strict';
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 const $ = id => document.getElementById(id);
 const query = selector => [...document.querySelectorAll(selector)];
 const when = value => new Date(value).toLocaleString('nl-NL');
@@ -121,12 +121,12 @@ const VEHICLE_FIELDS = {
   maximum_trekken_massa_geremd:'Geremd trekgewicht (kg)',maximum_massa_trekken_ongeremd:'Ongeremd trekgewicht (kg)'
 };
 const defaults = () => ({
-  theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:220,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
+  theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:220,lookupConfidence:55,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
   shortApk:7,longApk:30,layoutRules:[],sound:true,volume:45,gps:false,photos:false,retention:14,test:false,
   triggers:Object.fromEntries(Object.entries(TRIGGERS).map(([id,[,,priority,tone,hit]]) =>
     [id,{enabled:true,show:true,audio:id !== 'clear',tone,hit,photo:false,priority}]))
 });
-const bounds = {zoom:[1,10],interval:[150,10000],confidence:[45,100],repeats:[1,5],dedupMinutes:[1,60],
+const bounds = {zoom:[1,10],interval:[150,10000],lookupConfidence:[20,100],confidence:[45,100],repeats:[1,5],dedupMinutes:[1,60],
   shortApk:[1,365],longApk:[1,365],volume:[0,100],retention:[1,90]};
 const options = {theme:['dark','light','auto'],resolution:[640,1280,1920],priority:PRIORITIES,tone:Object.keys(SOUNDS)};
 const SETTING_KEY = 'rdw-anpr-1-settings';
@@ -138,7 +138,7 @@ class SettingsManager {
       const raw = JSON.parse(localStorage.getItem(SETTING_KEY) || '{}');
       for (const key of Object.keys(this.value)) {
         if (key === 'triggers' || key === 'layoutRules') continue;
-        const oldDefault = key === 'interval' && raw?.version !== VERSION &&
+        const oldDefault = key === 'interval' && (!raw?.version || ['1.3.0','1.4.0'].includes(raw.version)) &&
           (raw?.interval === 500 || (!raw?.version && raw?.interval === 1500));
         this.set(key,oldDefault ? defaults().interval : raw?.[key],false);
       }
@@ -157,6 +157,8 @@ class SettingsManager {
       value = Math.min(max, Math.max(min, key === 'zoom' ? value : Math.round(value)));
     }
     this.value[key] = value;
+    if (key === 'lookupConfidence') this.value.lookupConfidence = Math.min(value,this.value.confidence);
+    if (key === 'confidence') this.value.lookupConfidence = Math.min(value,this.value.lookupConfidence);
     if (key === 'shortApk') this.value.longApk = Math.max(value, this.value.longApk);
     if (key === 'longApk') this.value.shortApk = Math.min(value, this.value.shortApk);
     if (persist) this.save();
@@ -918,7 +920,21 @@ class LocationManager {
 }
 
 class RecognitionGate {
-  constructor() { this.seen = new Map(); this.observations = new Map(); }
+  constructor() {
+    this.seen = new Map();
+    this.observations = new Map();
+    this.previewed = new Map();
+  }
+  canPreview(candidate,settings,now = Date.now()) {
+    return candidate.detected && !candidate.corrected && candidate.score >= settings.lookupConfidence &&
+      !this.wasPreviewed(candidate.plate,now);
+  }
+  wasPreviewed(plate,now = Date.now()) { return now-(this.previewed.get(plate) ?? -Infinity) < 60000; }
+  preview(plate,now = Date.now()) {
+    for (const [key,at] of this.previewed) if (now-at >= 60000) this.previewed.delete(key);
+    if (this.previewed.size >= 100) this.previewed.delete(this.previewed.keys().next().value);
+    this.previewed.set(plate,now);
+  }
   reset() { this.observations.clear(); }
   observe(candidate, settings, now = Date.now()) {
     const minimum = candidate?.corrected ? Math.max(85,settings.confidence) : settings.confidence;
@@ -1381,10 +1397,20 @@ class UIManager {
     $('latest-plate').replaceChildren(plateNode(latest?.plate));
     $('latest-model').textContent = latest?.model || (latest ? 'Voertuiggegevens niet beschikbaar.' : 'Wacht op een herkenning.');
     $('confidence').textContent = latest?.score == null ? '— %' : Math.round(latest.score)+'% OCR';
-    $('latest-alerts').replaceChildren(...notices(latest));
+    const alerts = notices(latest);
+    if (latest?.provisional) alerts.unshift(node('p',latest.vehicle ?
+      'Voorlopige RDW-match. Controleer of het gelezen kenteken klopt.' :
+      'Voorlopige lezing. Geen bevestigde RDW-match voor dit kenteken.','notice orange'));
+    $('latest-alerts').replaceChildren(...alerts);
     $('latest-time').textContent = latest?.at ? when(latest.at)+(latest.cached ? ' · cache' : '') : '—';
     const candidate = latest?.pendingId && this.pending.get(latest.pendingId);
-    $('scan-review').replaceChildren(...(candidate ? [button('Hit beoordelen',() => this.review(candidate),'primary')] : []));
+    const review = candidate ? button('Hit beoordelen',() => this.review(candidate),'primary') :
+      latest?.provisional ? button('Controleer kenteken',() => {
+        this.go('search');
+        $('lookup-plate').value = PlateValidator.format(latest.plate);
+        $('lookup-plate').focus();
+      }) : null;
+    $('scan-review').replaceChildren(...(review ? [review] : []));
   }
   stop(label = 'Camera uit') {
     clearTimeout(this.scanTimer);
@@ -1510,24 +1536,36 @@ class UIManager {
       const allowFallback = started-this.lastFallback > 1700;
       if (allowFallback) this.lastFallback = started;
       const candidate = await this.ocr.recognize(frame,area,allowFallback,plate =>
-        this.scanLookups.has(plate) || (this.config.dedup && Date.now()-(this.gate.seen.get(plate) ?? -Infinity) < this.config.dedupMinutes*60000));
+        (this.scanLookups.has(plate) && !this.scanLookups.get(plate).provisional) ||
+        (this.config.dedup && Date.now()-(this.gate.seen.get(plate) ?? -Infinity) < this.config.dedupMinutes*60000));
       if (id !== this.scanId) return;
       if (candidate?.detected) this.camera.showBox(candidate.area);
       const required = candidate && !candidate.detected ? {...this.config,repeats:Math.max(2,this.config.repeats)} : this.config;
-      const available = this.scanLookups.size < 2 && Date.now() >= this.rdwRetryAt;
-      if (!candidate || !available || !this.gate.observe(candidate,required)) {
-        if (available && candidate?.detected && candidate.score >= this.config.confidence) interval = 90;
-        if (candidate && !this.latest?.at && !this.latest?.pendingId) {
+      if (!candidate) return;
+      const flight = this.scanLookups.get(candidate.plate);
+      const available = !flight && this.scanLookups.size < 2 && Date.now() >= this.rdwRetryAt;
+      if (!available && !flight?.provisional) return;
+      if (candidate.detected && candidate.score >= this.config.lookupConfidence) interval = 90;
+      const confirmed = this.gate.observe(candidate,required);
+      if (flight && !confirmed) return;
+      const capture = confirmed && this.config.photos ? () => this.camera.snapshot(candidate.area,frame) : null;
+      if (flight) {
+        // Promote the existing request while it is in flight, reusing its RDW response.
+        flight.provisional = false;
+        flight.promotion = {candidate,capture};
+        return;
+      }
+      if (!confirmed && (this.scanLookups.size || !this.gate.canPreview(candidate,this.config))) {
+        if (!this.latest?.at && !this.latest?.pendingId) {
           this.latest = {plate:candidate.plate,score:candidate.score,model:'Kandidaat · wacht op voldoende zekerheid.'};
           this.drawLatest();
         }
         return;
       }
-      const capture = this.config.photos ? () => this.camera.snapshot(candidate.area,frame) : null;
-      // Keep reading fresh frames while awaiting RDW, with at most two pending lookups.
-      this.scanLookups.set(candidate.plate,signal);
-      this.scannerLookup(candidate,capture,signal).finally(() => {
-        if (this.scanLookups.get(candidate.plate) === signal) this.scanLookups.delete(candidate.plate);
+      const lookup = {provisional:!confirmed,promotion:null};
+      this.scanLookups.set(candidate.plate,lookup);
+      this.scannerLookup(candidate,capture,signal,undefined,lookup).finally(() => {
+        if (this.scanLookups.get(candidate.plate) === lookup) this.scanLookups.delete(candidate.plate);
       });
     } catch (error) {
       if (id === this.scanId) {
@@ -1537,24 +1575,30 @@ class UIManager {
       }
     } finally { this.scheduleScan(id,Math.max(45,interval-(performance.now()-started))); }
   }
-  async scannerLookup(candidate,capture,signal,scenario) {
-    const {plate,score} = candidate;
-    this.stats.recognized++;
+  async scannerLookup(candidate,capture,signal,scenario,flight) {
+    const {plate} = candidate;
+    if (!flight || !this.gate.wasPreviewed(plate)) this.stats.recognized++;
     try {
       const response = scenario ? simulated(scenario,this.config) : await this.rdw.lookup(plate,signal);
       if (signal?.aborted) return;
+      if (!response.cached) this.stats.successful++;
+      if (flight?.promotion) ({candidate,capture} = flight.promotion);
+      const model = [response.vehicle?.merk,response.vehicle?.handelsbenaming].filter(Boolean).join(' ');
+      if (flight?.provisional) {
+        this.gate.preview(plate);
+        this.latest = {plate,score:candidate.score,model,...response,provisional:true};
+        return;
+      }
       this.gate.checked(plate);
       const result = AlertEngine.evaluate(response.vehicle,this.config);
-      const model = [response.vehicle?.merk,response.vehicle?.handelsbenaming].filter(Boolean).join(' ');
-      this.latest = {plate,score,model,...response,...result};
-      if (!response.cached) this.stats.successful++;
+      this.latest = {plate,score:candidate.score,model,...response,...result};
       if (result.alerts.some(alert => alert.hit)) {
         this.latest.pendingId = this.stage(this.latest,capture?.(),Boolean(scenario)).id;
       } else if (!response.cached) this.stats.clean++;
       this.playAlerts(result);
     } catch (error) {
       if (signal?.aborted || error.name === 'AbortError') return;
-      this.latest = {plate,score,error:error.message,at:Date.now()};
+      this.latest = {plate,score:candidate.score,error:error.message,at:Date.now()};
       this.stats.failed++;
       if (signal && !scenario) this.rdwRetryAt = Date.now()+(error.message.includes('beperkt') ? 20000 : 4500);
       this.diagnostics.error(error.message);
