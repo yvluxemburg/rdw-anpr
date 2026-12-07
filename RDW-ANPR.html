@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="nl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; worker-src blob: https://cdn.jsdelivr.net; connect-src https://opendata.rdw.nl https://cdn.jsdelivr.net; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>RDW ANPR</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--shell:#0e1728;--panel:#131e31;--raised:#19273e;--line:#283852;--text:#f2f6ff;--muted:#a0b0c9;--blue:#77afff;--primary:#2165db;--green:#72e6b5;--orange:#ffd187;--red:#ffa1ac;--radius:15px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#ecf2fa;--shell:#f9fbff;--panel:#fff;--raised:#edf4ff;--line:#c5d3e6;--text:#14243d;--muted:#465a76;--blue:#164fae;--green:#096742;--orange:#814a00;--red:#a92239}
+@media(prefers-color-scheme:light){:root[data-theme=auto]{color-scheme:light;--bg:#ecf2fa;--shell:#f9fbff;--panel:#fff;--raised:#edf4ff;--line:#c5d3e6;--text:#14243d;--muted:#465a76;--blue:#164fae;--green:#096742;--orange:#814a00;--red:#a92239}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:15px}button,input,select,textarea{font:inherit;color:inherit}button,select,input:not([type=checkbox],[type=range]),textarea{border:1px solid var(--line);border-radius:9px;background:var(--raised);padding:.63rem .8rem;min-height:44px}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);vertical-align:middle}input[type=range]{accent-color:var(--primary);max-width:100%}input,select,textarea{max-width:100%;min-width:0}textarea{width:100%;resize:vertical}button.primary{background:var(--primary);color:white;border-color:transparent}.danger{color:var(--red)}a{color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}[hidden]{display:none!important}
+header{background:var(--shell);border-bottom:1px solid var(--line)}.mast,nav,main,footer{max-width:1420px;margin:auto;padding-inline:clamp(14px,4vw,48px)}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.4px}.mark{display:grid;place-items:center;background:var(--primary);color:white;width:38px;height:38px;border-radius:10px;font-size:23px}.version,.pill{background:var(--raised);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}.version{color:var(--muted)}nav{display:flex;gap:5px;overflow:auto}nav button{white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding-inline:clamp(9px,2vw,22px)}nav button[aria-current=page]{border-color:var(--blue);color:var(--blue)}.icon{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.mark .icon{width:24px;height:24px;margin:0}main{padding-block:26px 36px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:15px}p{line-height:1.55}.muted,small{color:var(--muted)}.heading,.row,.toolbar,.statuses{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.heading{justify-content:space-between;margin-bottom:19px}.heading p{margin-top:5px}.spread{justify-content:space-between}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.stack{display:grid;gap:14px}.scanner-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr);gap:15px;align-items:start}.camera-panel{padding:0;overflow:hidden}.camera-head,.camera-controls{padding:12px 15px}.camera-head{border-bottom:1px solid var(--line)}.camera-controls{border-top:1px solid var(--line)}.viewport{position:relative;display:grid;place-items:center;background:#080e19;aspect-ratio:16/9;min-height:180px;overflow:hidden;color:#e3ecff}.viewport:fullscreen{height:100%;width:100%}#leave-fullscreen{display:none}.viewport:fullscreen #leave-fullscreen{display:block;position:absolute;right:12px;top:12px;z-index:2}.viewport video{position:absolute;width:100%;height:100%;object-fit:contain}.viewport canvas{display:none}.viewport .frame{position:absolute;border:1px solid #6daaff70;border-radius:8px;pointer-events:none;background:linear-gradient(#75aaff12,#75aaff03);width:76%;height:27%;left:12%;top:36.5%}.corner{position:absolute;width:22px;height:16px;border:0 solid #71aaff}.tl{left:-1px;top:-1px;border-width:2px 0 0 2px;border-radius:8px 0 0 0}.tr{right:-1px;top:-1px;border-width:2px 2px 0 0;border-radius:0 8px 0 0}.bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0;border-radius:0 0 8px 0}.camera-message{position:absolute;top:15%;text-align:center;padding:0 10px}.camera-message .icon{width:25px;height:25px;margin:0 0 6px}.camera-caption{position:absolute;bottom:11%;font-size:12px;color:#a6bad8;text-align:center;padding-inline:8px}.plate{display:inline-flex;align-items:stretch;border:2px solid #202116;border-radius:8px;background:#ffcd38;color:#11171f;overflow:hidden;white-space:nowrap;font-size:clamp(22px,4vw,34px);line-height:1.2;font-family:system-ui,sans-serif;font-weight:850;letter-spacing:.07em;width:max-content;max-width:100%;box-shadow:0 0 0 1px #e6b837}.plate .nl{display:grid;place-items:center;background:#1545a0;color:#fff;font-size:9px;padding:3px 4px;letter-spacing:0;min-width:24px}.plate .digits{padding:5px 11px}.plate.small{font-size:19px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}.green{color:var(--green)}.orange{color:var(--orange)}.red{color:var(--red)}.blue{color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-block:15px}.stat strong{font-size:26px;display:block;margin-bottom:3px}.stat{padding:12px}.notice{border-left:3px solid currentColor;padding:8px 10px;border-radius:5px;background:var(--raised);overflow-wrap:anywhere}.fields,.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.fields label{display:grid;align-content:start;gap:5px}.fields label.check{display:flex;align-items:center;gap:8px}.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:13px;margin:0}.data dt{color:var(--muted);font-size:13px}.data dd{margin:4px 0 0;overflow-wrap:anywhere}.records{display:grid;gap:9px}.record{background:var(--raised);padding:12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.record summary{cursor:pointer}.record details[open] summary{margin-bottom:12px}.photo img{width:100%;max-height:230px;object-fit:contain;background:#080e19;border-radius:8px}.photo .row{margin-top:8px}.matrix{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}footer{padding-block:15px 25px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}#feedback{position:fixed;z-index:5;bottom:16px;right:16px;width:min(410px,calc(100% - 32px));box-shadow:0 10px 38px #0005}#test-banner{margin-bottom:15px}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:20px;width:min(540px,calc(100% - 24px));max-height:90dvh;overflow:auto}dialog::backdrop{background:#0009}.subtle{font-size:13px}
+@media(max-width:850px){.scanner-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:470px){nav .icon{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.camera-controls button{flex-grow:1}.heading{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="mast"><div class="brand"><span class="mark" data-icon="scan"></span>RDW ANPR <span class="version">v1.0.0</span></div><span class="pill muted">Technisch prototype</span></div>
+<nav aria-label="Hoofdnavigatie">
+<button data-page="scanner" aria-current="page"><span data-icon="scan"></span>Scanner</button><button data-page="hits"><span data-icon="flag"></span>Hits</button><button data-page="search"><span data-icon="search"></span>Voertuig zoeken</button><button data-page="photos"><span data-icon="photo"></span>Foto’s</button><button data-page="settings"><span data-icon="settings"></span>Instellingen</button>
+</nav></header>
+<main>
+<div id="test-banner" class="notice orange" role="status" hidden>Testmodus actief · Fictieve kentekens en gesimuleerde RDW-gegevens. Testhits en statistieken blijven tijdelijk in deze sessie.</div>
+<section id="page-scanner">
+<div class="heading"><div><h1>Scanner</h1><p class="muted">Nederlandse kentekens herkennen en controleren met RDW Open Data.</p></div><div class="statuses"><span id="internet" class="pill"></span><span id="rdw-status" class="pill"></span></div></div>
+<div class="scanner-grid">
+<div class="panel camera-panel"><div class="camera-head row spread"><h2><span data-icon="camera"></span>Live camera</h2><span id="camera-status" class="pill muted">Camera uit</span></div>
+<div id="viewport" class="viewport"><video id="video" playsinline muted></video><div id="camera-message" class="camera-message"><span data-icon="camera"></span><p>Camera staat uit</p></div><div id="frame" class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div><button id="leave-fullscreen" type="button">Volledig scherm sluiten</button><div class="camera-caption">Plaats het kenteken in het herkenningskader</div></div>
+<div class="camera-controls toolbar"><button id="start" class="primary"><span data-icon="play"></span>Start scanner</button><button id="pause" disabled>Pauzeren</button><button id="stop" disabled>Stoppen</button><button id="fullscreen" title="Volledig scherm" aria-label="Volledig scherm"><span data-icon="expand"></span></button><button id="next-camera" disabled>Camera wisselen</button><button id="torch" disabled>Zaklamp</button><button id="manual-photo" disabled>Foto maken</button><label class="row subtle" for="live-zoom">Zoom <input id="live-zoom" type="range" min="1" max="10" step=".1" value="1" disabled><output id="zoom-value" for="live-zoom">1×</output></label></div></div>
+<aside class="panel stack"><div class="row spread"><h2>Laatste herkenning</h2><span id="confidence" class="pill muted">— %</span></div><div id="latest-plate"></div><p id="latest-model" class="muted">Wacht op een herkenning.</p><div id="latest-alerts" class="stack" aria-live="polite"></div><div class="row spread subtle"><span class="muted">Laatste RDW-bevraging</span><strong id="latest-time">—</strong></div><div id="scan-review"></div></aside>
+</div>
+<div id="test-console" class="panel row" hidden><label for="simulation">Fictief scenario</label><select id="simulation"></select><button id="simulate" class="primary">Simuleer herkenning</button></div>
+<div id="stats" class="stats" aria-label="Sessiestatistieken"></div>
+<div class="panel stack"><div class="row spread"><h2>Recente hits</h2><button data-go="hits">Bekijk hitlijst</button></div><div id="recent" class="records"></div></div>
+</section>
+<section id="page-hits" hidden><div class="heading"><div><h1>Hits</h1><p class="muted">Beoordeel waarnemingen en selecteer bevestigde hits voor export.</p></div><div class="toolbar"><button id="csv">Exporteer CSV</button><button id="json">Exporteer JSON</button></div></div><div class="stack"><div id="filters" class="panel fields"><label>Datum<input type="date" id="filter-date"></label><label>Kenteken<input id="filter-plate" placeholder="Zoek kenteken"></label><label>Signaal<select id="filter-type"></select></label><label>Prioriteit<select id="filter-priority"><option value="">Alle</option><option>Hoog</option><option>Middel</option><option>Laag</option></select></label><label>Status<select id="filter-status"><option value="">Alle</option><option value="open">Niet afgehandeld</option><option value="done">Afgehandeld</option><option value="pending">Te beoordelen</option></select></label></div><div id="hits-list" class="records"></div></div></section>
+<section id="page-search" hidden><div class="heading"><div><h1>Voertuig zoeken</h1><p class="muted">Bevraag de openbare voertuigregistratie op kenteken.</p></div></div><div class="stack"><form id="lookup-form" class="panel toolbar"><label for="lookup-plate">Kenteken</label><input id="lookup-plate" placeholder="AB-12-CD" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" required><button id="lookup-submit" type="submit" class="primary">Zoek in RDW</button></form><div id="search-out" class="stack" aria-live="polite"></div></div></section>
+<section id="page-photos" hidden><div class="heading"><div><h1>Foto’s</h1><p class="muted">Camerafoto’s en kentekenuitsneden in deze browser.</p></div><span id="photo-usage" class="pill"></span></div><div id="photos-list" class="photos"></div></section>
+<section id="page-settings" hidden><div class="heading"><div><h1>Instellingen</h1><p class="muted">Wijzigingen worden lokaal bewaard.</p></div><button data-go="diagnostics">Technische diagnose</button></div><div class="stack" id="settings-body">
+<div class="panel stack"><h2>Camera</h2><div class="fields"><label>Camera<select data-setting="deviceId" id="camera-choice"><option value="">Automatisch · achtercamera</option></select></label><label>Resolutie<select data-setting="resolution"><option value="640">640 × 360</option><option value="1280">1280 × 720</option><option value="1920">1920 × 1080</option></select></label><label>Zoomfactor<input type="number" min="1" max="10" step=".1" data-setting="zoom"></label><label>Scaninterval (ms)<input type="number" min="500" max="10000" step="100" data-setting="interval"></label></div><p class="muted subtle">Camera’s worden zichtbaar zodra de browser toegang geeft. Camerawijzigingen gelden bij de volgende start.</p></div>
+<div class="panel stack"><h2>Kentekenherkenning</h2><div class="fields"><label>Minimale OCR-betrouwbaarheid (%)<input type="number" min="45" max="100" data-setting="confidence"></label><label>Vereiste overeenkomende herkenningen<input type="number" min="1" max="5" data-setting="repeats"></label><label class="check"><input type="checkbox" data-setting="dedup">Dubbele bevragingen blokkeren</label><label>Blokkeerperiode (minuten)<input type="number" min="1" max="60" data-setting="dedupMinutes"></label></div></div>
+<div class="panel stack"><h2>Signaleringen</h2><div class="fields"><label>Korte APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="shortApk"></label><label>Lange APK-waarschuwing (dagen)<input type="number" min="1" max="365" data-setting="longApk"></label></div><div id="trigger-settings" class="matrix"></div></div>
+<div class="panel stack"><h2>Geluid</h2><div class="fields"><label class="check"><input type="checkbox" data-setting="sound">Geluid inschakelen</label><label>Volume<input type="range" min="0" max="100" data-setting="volume"></label></div><div id="sound-tests" class="toolbar"></div></div>
+<div class="panel stack"><h2>Opslag en privacy</h2><div class="fields"><label class="check"><input type="checkbox" data-setting="photos">Foto-optie bij bevestiging</label><label class="check"><input type="checkbox" data-setting="gps">GPS-optie bij bevestiging</label><label>Bewaartermijn (dagen)<input type="number" min="1" max="90" data-setting="retention"></label></div><p id="storage-usage" class="muted"></p><div class="toolbar"><button id="delete-photos" class="danger">Alle foto’s verwijderen</button><button id="delete-hits" class="danger">Alle hits verwijderen</button><button id="delete-all" class="danger">Alle applicatiegegevens verwijderen</button></div><p class="muted">Foto’s, GPS en kentekens kunnen persoonsgegevens bevatten. Camerabeelden blijven op dit apparaat. Bij een echte bevraging gaat het kenteken naar RDW Open Data. Browseropslag is geen beveiligde operationele gegevensomgeving. Laat vóór operationeel gebruik de juridische en organisatorische voorwaarden beoordelen, waaronder de toepasselijkheid van AVG of Wpg.</p></div>
+<div class="panel stack"><h2>Weergave</h2><div class="fields"><label>Kleurmodus<select data-setting="theme"><option value="dark">Donker</option><option value="light">Licht</option><option value="auto">Automatisch</option></select></label></div></div></div></section>
+<section id="page-diagnostics" hidden><div class="heading"><div><h1>Technische diagnose</h1><p class="muted">Controleer de browser, OCR en verbinding met RDW.</p></div><button data-go="settings">Terug naar instellingen</button></div><div class="stack"><div class="panel stack"><dl id="diagnostic-data" class="data"></dl><div class="toolbar"><button id="probe-rdw">Test RDW-verbinding</button><button id="probe-ocr">Laad OCR-engine</button></div></div><div class="panel stack"><h2>Testmodus</h2><p class="muted">De scanner gebruikt fictieve scenario’s. Schakel terug naar echte gegevens voor camera-OCR en live RDW-bevragingen.</p><label><input type="checkbox" data-setting="test"> Testmodus activeren</label></div></div></section>
+</main>
+<footer><div class="row spread"><span>Gebruik stationair of laat een passagier bedienen. RDW-signalen vragen menselijke beoordeling.</span><button data-go="diagnostics">Diagnose</button></div></footer>
+<div id="feedback" class="panel" role="status" hidden></div>
+<dialog id="review-dialog"></dialog>
+<script>
+'use strict';
+const VERSION = '1.0.0';
+const $ = id => document.getElementById(id);
+const query = selector => [...document.querySelectorAll(selector)];
+const when = value => new Date(value).toLocaleString('nl-NL');
+const mb = bytes => (bytes / 1048576).toLocaleString('nl-NL', {maximumFractionDigits:2}) + ' MB';
+const plain = value => typeof value === 'string' || typeof value === 'number' ? String(value).slice(0, 300) : '';
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+const identified = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+const CDN = 'https://cdn.jsdelivr.net/npm/';
+const OCR_SCRIPT = CDN + 'tesseract.js@6.0.1/dist/tesseract.min.js';
+const RDW_URL = 'https://opendata.rdw.nl/resource/m9d7-ebf2.json';
+const DAY = 86400000;
+const dateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'});
+const dayKey = (date = new Date()) => dateFormat.format(date);
+const dateKey = value => {
+  const match = /^(\d{4})-?(\d{2})-?(\d{2})(?:T.*)?$/.exec(plain(value));
+  if (!match) return '';
+  const key = match.slice(1).join('-');
+  const date = new Date(key + 'T00:00:00Z');
+  return Number.isFinite(+date) && date.toISOString().slice(0, 10) === key ? key : '';
+};
+const TRIGGERS = {
+  expired:['APK verlopen','red','Hoog','high',true],
+  uninsured:['WAM negatief geregistreerd','red','Hoog','high',true],
+  exported:['Exportindicator actief','red','Hoog','high',true],
+  blocked:['Tenaamstelling niet mogelijk','orange','Middel','warn',true],
+  soon:['APK binnen korte termijn','orange','Middel','warn',true],
+  later:['APK binnen lange termijn','orange','Laag','info',true],
+  unknown:['Kenteken niet gevonden','orange','Middel','warn',true],
+  recall:['Openstaande terugroepactie','orange','Middel','warn',true],
+  clear:['Geen afwijkingen vastgesteld','green','Laag','success',false]
+};
+const SOUNDS = {success:'Herkenning',info:'Informatie',warn:'Waarschuwing',high:'Hoge prioriteit',error:'Technische fout'};
+const PRIORITIES = ['Laag','Middel','Hoog'];
+const VEHICLE_FIELDS = {
+  kenteken:'Kenteken',merk:'Merk',handelsbenaming:'Handelsbenaming',voertuigsoort:'Voertuigsoort',inrichting:'Inrichting',
+  eerste_kleur:'Eerste kleur',tweede_kleur:'Tweede kleur',datum_eerste_toelating:'Datum eerste toelating',
+  datum_eerste_tenaamstelling_in_nederland:'Eerste tenaamstelling in Nederland',vervaldatum_apk:'APK-vervaldatum',
+  wam_verzekerd:'WAM-verzekerd (registratie)',export_indicator:'Exportindicator',tenaamstellen_mogelijk:'Tenaamstellen mogelijk',
+  openstaande_terugroepactie_indicator:'Openstaande terugroepactie',europese_voertuigcategorie:'EU-voertuigcategorie',
+  aantal_zitplaatsen:'Zitplaatsen',aantal_cilinders:'Cilinders',cilinderinhoud:'Cilinderinhoud (cm³)',
+  massa_ledig_voertuig:'Ledige massa (kg)',massa_rijklaar:'Massa rijklaar (kg)',toegestane_maximum_massa_voertuig:'Toegestane maximummassa (kg)',
+  lengte:'Lengte (cm)',breedte:'Breedte (cm)',wielbasis:'Wielbasis (cm)',maximale_constructiesnelheid:'Constructiesnelheid (km/u)',
+  maximum_trekken_massa_geremd:'Geremd trekgewicht (kg)',maximum_massa_trekken_ongeremd:'Ongeremd trekgewicht (kg)'
+};
+const defaults = () => ({
+  theme:'dark',deviceId:'',resolution:1280,zoom:1,interval:1500,confidence:75,repeats:2,dedup:true,dedupMinutes:5,
+  shortApk:7,longApk:30,sound:true,volume:45,gps:false,photos:false,retention:14,test:false,
+  triggers:Object.fromEntries(Object.entries(TRIGGERS).map(([id,[,,priority,tone,hit]]) =>
+    [id,{enabled:true,show:true,audio:id !== 'clear',tone,hit,photo:false,priority}]))
+});
+const bounds = {zoom:[1,10],interval:[500,10000],confidence:[45,100],repeats:[1,5],dedupMinutes:[1,60],
+  shortApk:[1,365],longApk:[1,365],volume:[0,100],retention:[1,90]};
+const options = {theme:['dark','light','auto'],resolution:[640,1280,1920],priority:PRIORITIES,tone:Object.keys(SOUNDS)};
+const SETTING_KEY = 'rdw-anpr-1-settings';
+
+class SettingsManager {
+  constructor() {
+    this.value = defaults();
+    try {
+      const raw = JSON.parse(localStorage.getItem(SETTING_KEY) || '{}');
+      for (const key of Object.keys(this.value)) if (key !== 'triggers') this.set(key, raw?.[key], false);
+      for (const [id, settings] of Object.entries(this.value.triggers)) {
+        for (const key of Object.keys(settings)) this.trigger(id, key, raw?.triggers?.[id]?.[key], false);
+      }
+    } catch (error) { this.error = error.message; }
+  }
+  set(key, value, persist = true) {
+    const current = this.value[key];
+    if (typeof current !== typeof value || (options[key] && !options[key].includes(value))) return;
+    if (bounds[key]) {
+      if (!Number.isFinite(value)) return;
+      const [min,max] = bounds[key];
+      value = Math.min(max, Math.max(min, key === 'zoom' ? value : Math.round(value)));
+    }
+    this.value[key] = value;
+    if (key === 'shortApk') this.value.longApk = Math.max(value, this.value.longApk);
+    if (key === 'longApk') this.value.shortApk = Math.min(value, this.value.shortApk);
+    if (persist) this.save();
+  }
+  trigger(id, key, value, persist = true) {
+    const entry = this.value.triggers[id];
+    if (!entry || typeof entry[key] !== typeof value || (options[key] && !options[key].includes(value))) return;
+    entry[key] = value;
+    if (persist) this.save();
+  }
+  save() { localStorage.setItem(SETTING_KEY, JSON.stringify(this.value)); }
+  clear() { localStorage.removeItem(SETTING_KEY); this.value = defaults(); }
+}
+
+class PlateValidator {
+  static patterns = ['LL-DD-DD','DD-DD-LL','DD-LL-DD','LL-DD-LL','LL-LL-DD','DD-LL-LL',
+    'DD-LLL-D','D-LLL-DD','LL-DDD-L','L-DDD-LL','LLL-DD-L','L-DD-LLL','D-LL-DDD','DDD-LL-D'];
+  static normalize(value) { return String(value ?? '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  static mask(pattern) { return pattern.replaceAll('-', ''); }
+  static pattern(plate) {
+    if (!/^[A-Z0-9]{6}$/.test(plate)) return undefined;
+    const type = plate.replace(/[A-Z]/g, 'L').replace(/[0-9]/g, 'D');
+    return this.patterns.find(pattern => this.mask(pattern) === type);
+  }
+  static format(plate) {
+    const pattern = this.pattern(plate);
+    if (!pattern) return plate;
+    let offset = 0;
+    return pattern.split('-').map(group => {
+      const part = plate.slice(offset, offset + group.length);
+      offset += group.length;
+      return part;
+    }).join('-');
+  }
+  static fromOCR(text, score) {
+    const token = this.normalize(text);
+    if (token.length !== 6) return null;
+    const groups = String(text).trim().split(/[-–—]/).map(group => this.normalize(group).length);
+    const grouped = groups.length === 3 ? this.patterns.filter(mask => mask.split('-').every((part,i) => part.length === groups[i])) : [];
+    if (this.pattern(token) && (!grouped.length || grouped.includes(this.pattern(token)))) return {plate:token, score, corrected:false};
+    const toNumber = {O:'0',I:'1',L:'1',Z:'2',S:'5',B:'8',G:'6'};
+    const toLetter = {'0':'O','1':'I','2':'Z','5':'S','8':'B','6':'G'};
+    const candidates = new Set();
+    for (const pattern of grouped.length ? grouped : this.patterns) {
+      const chars = [...this.mask(pattern)].map((type, i) => {
+        const char = token[i];
+        return type === 'D' ? (/\d/.test(char) ? char : toNumber[char]) : (/[A-Z]/.test(char) ? char : toLetter[char]);
+      });
+      if (chars.every(Boolean) && chars.filter((char,i) => char !== token[i]).length === 1) candidates.add(chars.join(''));
+    }
+    if (candidates.size !== 1) return null;
+    return {plate:[...candidates][0], score:Math.max(0,score - 8), corrected:true};
+  }
+}
+
+class DiagnosticsManager {
+  constructor() { this.metrics = {ocr:[0,0],rdw:[0,0]}; this.last = '—'; }
+  measure(key, ms) { const sample = this.metrics[key]; sample[0] += ms; sample[1]++; }
+  average(key) { const [total,count] = this.metrics[key]; return count ? Math.round(total/count) + ' ms' : '—'; }
+  error(message) { this.last = plain(message); }
+}
+
+class RDWClient {
+  constructor(diagnostics, fetcher = (...args) => fetch(...args)) {
+    this.diagnostics = diagnostics;
+    this.fetcher = fetcher;
+    this.cache = new Map();
+    this.pending = new Map();
+    this.queue = Promise.resolve();
+    this.lastStart = -Infinity;
+    this.health = 'Onbekend';
+    this.timeout = 8000;
+    this.spacing = 750;
+  }
+  async request(params, signal) {
+    if (signal?.aborted) throw new DOMException('Bevraging afgebroken.', 'AbortError');
+    if (navigator.onLine === false) throw new Error('Geen internetverbinding.');
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    signal?.addEventListener('abort', abort, {once:true});
+    const timer = setTimeout(abort, this.timeout);
+    const start = performance.now();
+    try {
+      const response = await this.fetcher(RDW_URL + '?' + new URLSearchParams(params), {
+        signal:controller.signal, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'
+      });
+      if (!response.ok) throw new Error(response.status === 429 ? 'RDW beperkt het aantal aanvragen.' : 'RDW antwoordde met HTTP ' + response.status + '.');
+      const result = await response.json();
+      if (!Array.isArray(result)) throw new Error('Onverwacht antwoord van RDW.');
+      this.health = 'Bereikbaar';
+      return result;
+    } catch (error) {
+      if (signal?.aborted) throw new DOMException('Bevraging afgebroken.', 'AbortError');
+      this.health = 'Onbereikbaar';
+      throw new Error(controller.signal.aborted ? 'RDW reageerde niet binnen de tijdslimiet.' : (error instanceof TypeError ? 'RDW kon niet worden bereikt.' : error.message));
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', abort);
+      this.diagnostics.measure('rdw', performance.now() - start);
+    }
+  }
+  schedule(task) {
+    const next = this.queue.then(async () => {
+      const wait = this.spacing - (performance.now() - this.lastStart);
+      if (wait > 0) await delay(wait);
+      this.lastStart = performance.now();
+      return task();
+    });
+    this.queue = next.catch(() => {});
+    return next;
+  }
+  expire(now = Date.now()) {
+    for (const [key, value] of this.cache) if (now - value.at >= 60000) this.cache.delete(key);
+  }
+  lookup(plate, signal) {
+    if (!PlateValidator.pattern(plate)) return Promise.reject(new Error('Ongeldig kentekenformaat.'));
+    if (signal?.aborted) return Promise.reject(new DOMException('Bevraging afgebroken.', 'AbortError'));
+    this.expire();
+    const cached = this.cache.get(plate);
+    if (cached) return Promise.resolve({...cached, cached:true});
+    if (this.pending.has(plate) && !this.pending.get(plate).signal?.aborted) return this.pending.get(plate).promise;
+    const promise = this.schedule(async () => {
+      const rows = await this.request({kenteken:plate,$limit:'1'}, signal);
+      const raw = rows[0];
+      if (rows.length && (!raw || plain(raw.kenteken) !== plate)) throw new Error('Het kenteken in het RDW-antwoord wijkt af.');
+      const vehicle = raw ? Object.fromEntries(Object.keys(VEHICLE_FIELDS).map(key => {
+        const date = key.startsWith('datum_') || key === 'vervaldatum_apk';
+        return [key, date ? (dateKey(raw[key + '_dt']) || dateKey(raw[key])) : plain(raw[key])];
+      })) : null;
+      const result = {vehicle, at:Date.now(), cached:false};
+      if (this.cache.size >= 100) this.cache.delete(this.cache.keys().next().value);
+      this.cache.set(plate, result);
+      return result;
+    });
+    this.pending.set(plate, {promise,signal});
+    promise.finally(() => {
+      if (this.pending.get(plate)?.promise === promise) this.pending.delete(plate);
+    }).catch(() => {});
+    return promise;
+  }
+  probe() { return this.schedule(() => this.request({$select:'voertuigsoort',$limit:'1'})); }
+}
+
+class AlertEngine {
+  static evaluate(vehicle, settings, today = dayKey()) {
+    const triggers = [];
+    const missing = [];
+    if (!vehicle) triggers.push('unknown');
+    else {
+      const checks = [
+        ['wam_verzekerd','nee','uninsured','WAM-status'],
+        ['export_indicator','ja','exported','Exportstatus'],
+        ['tenaamstellen_mogelijk','nee','blocked','Tenaamstelling'],
+        ['openstaande_terugroepactie_indicator','ja','recall','Terugroepstatus']
+      ];
+      for (const [field, expected, trigger, label] of checks) {
+        const status = plain(vehicle[field]).trim().toLowerCase();
+        if (status === expected) triggers.push(trigger);
+        if (!['ja','nee'].includes(status)) missing.push(label);
+      }
+      const apk = dateKey(vehicle.vervaldatum_apk);
+      if (!apk) missing.push('APK-vervaldatum');
+      else {
+        const days = (Date.parse(apk) - Date.parse(today)) / DAY;
+        if (days < 0) triggers.push('expired');
+        else {
+          if (days <= settings.shortApk) triggers.push('soon');
+          if (days <= settings.longApk) triggers.push('later');
+        }
+      }
+      if (!triggers.length && !missing.length) triggers.push('clear');
+    }
+    const alerts = triggers.filter(id => settings.triggers[id].enabled).map(id => ({
+      id,label:id === 'soon' ? 'APK verloopt binnen ' + settings.shortApk + ' dagen' :
+        id === 'later' ? 'APK verloopt binnen ' + settings.longApk + ' dagen' : TRIGGERS[id][0],
+      color:TRIGGERS[id][1],...settings.triggers[id]
+    })).sort((a,b) => PRIORITIES.indexOf(b.priority) - PRIORITIES.indexOf(a.priority));
+    return {alerts,missing};
+  }
+}
+
+class AudioManager {
+  constructor(settings) { this.settings = settings; }
+  async unlock() {
+    try {
+      const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!Context) return;
+      this.context ||= new Context();
+      if (this.context.state !== 'running') await this.context.resume();
+    } catch { /* Browsers may withhold audio until another gesture. */ }
+  }
+  play(tone, force = false) {
+    const ctx = this.context;
+    if (ctx?.state !== 'running' || (!force && !this.settings.value.sound)) return;
+    const patterns = {success:[660,880],info:[520],warn:[480,630,480],high:[760,980,760,980],error:[420,270]};
+    const notes = patterns[tone];
+    if (!notes) return;
+    const volume = this.settings.value.volume / 100 * .15;
+    notes.forEach((hz,i) => {
+      const start = ctx.currentTime + i * .13;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.frequency.value = hz;
+      gain.gain.setValueAtTime(0,start);
+      gain.gain.linearRampToValueAtTime(volume,start+.018);
+      gain.gain.linearRampToValueAtTime(0,start+.10);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(start); osc.stop(start+.11);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+    });
+  }
+}
+class CameraManager {
+  constructor(video, viewport, frame, interrupted) {
+    Object.assign(this,{video,viewport,frame,interrupted});
+    this.generation = 0;
+    this.zoom = 1;
+    this.torch = false;
+    this.devices = [];
+    this.crop = null;
+  }
+  get track() { return this.stream?.getVideoTracks()[0]; }
+  get capabilities() { return this.track?.getCapabilities?.() || {}; }
+  async list() {
+    try { this.devices = (await navigator.mediaDevices.enumerateDevices()).filter(device => device.kind === 'videoinput'); }
+    catch { this.devices = []; }
+    return this.devices;
+  }
+  async start(settings, deviceId = settings.deviceId) {
+    this.stop();
+    const generation = this.generation;
+    if (!isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('Camera vereist HTTPS of localhost en een ondersteunde browser.');
+    const video = {width:{ideal:settings.resolution},height:{ideal:Math.round(settings.resolution * 9/16)},frameRate:{ideal:24,max:30}};
+    if (deviceId) video.deviceId = {exact:deviceId};
+    else video.facingMode = {ideal:'environment'};
+    const stream = await navigator.mediaDevices.getUserMedia({video,audio:false});
+    if (generation !== this.generation) {
+      stream.getTracks().forEach(track => track.stop());
+      return false;
+    }
+    this.stream = stream;
+    this.video.srcObject = stream;
+    const track = this.track;
+    track.addEventListener('ended', () => this.interrupted(), {once:true});
+    track.addEventListener('mute', () => {
+      clearTimeout(this.muteTimer);
+      this.muteTimer = setTimeout(() => {
+        if (this.track === track && track.muted) this.interrupted();
+      },3000);
+    });
+    track.addEventListener('unmute', () => clearTimeout(this.muteTimer));
+    try {
+      await this.video.play();
+      if (generation !== this.generation) return false;
+      await this.setZoom(settings.zoom);
+      await this.list();
+      return generation === this.generation;
+    } catch (error) {
+      if (generation !== this.generation) return false;
+      this.stop();
+      throw error;
+    }
+  }
+  async setZoom(value) {
+    const cap = this.capabilities.zoom;
+    if (cap && this.track) {
+      const zoom = Math.min(cap.max, Math.max(cap.min, value));
+      try {
+        await this.track.applyConstraints({advanced:[{zoom, ...(this.torch ? {torch:true} : {})}]});
+        if (Math.abs((this.track?.getSettings().zoom ?? -1) - zoom) < Math.max(.02, cap.step || 0)) value = 1;
+      } catch { /* Fall back to the local crop. */ }
+    }
+    this.zoom = value;
+    this.layout();
+  }
+  async toggleTorch() {
+    if (!this.capabilities.torch) return;
+    const zoom = this.track.getSettings().zoom;
+    await this.track.applyConstraints({advanced:[{torch:!this.torch,...(zoom !== undefined ? {zoom} : {})}]});
+    this.torch = !this.torch;
+  }
+  layout() {
+    const w = this.video.videoWidth, h = this.video.videoHeight;
+    if (!this.stream || !w || !h) { this.frame.removeAttribute('style'); this.crop = null; return; }
+    const vw = this.viewport.clientWidth, vh = this.viewport.clientHeight;
+    if (!vw || !vh) return;
+    const scale = Math.min(vw/w,vh/h);
+    const displayW = w*scale, displayH = h*scale;
+    const width = Math.min(displayW*this.zoom, vw)*.78;
+    const height = Math.min(displayH*this.zoom*.42, width*.38, vh*.55);
+    Object.assign(this.frame.style,{width:width+'px',height:height+'px',left:(vw-width)/2+'px',top:(vh-height)/2+'px'});
+    this.video.style.transform = 'scale(' + this.zoom + ')';
+    const sw = Math.round(width / scale / this.zoom), sh = Math.round(height / scale / this.zoom);
+    this.crop = {x:Math.floor((w-sw)/2),y:Math.floor((h-sh)/2),w:sw,h:sh};
+  }
+  stop() {
+    clearTimeout(this.muteTimer);
+    this.generation++;
+    const tracks = this.stream?.getTracks() || [];
+    this.stream = null;
+    tracks.forEach(track => track.stop());
+    this.video.srcObject = null;
+    this.video.style.transform = '';
+    this.frame.removeAttribute('style');
+    this.crop = null;
+    this.torch = false;
+  }
+  copyFrame() {
+    const w = this.video.videoWidth,h = this.video.videoHeight;
+    if (!this.track || !w || !h) return null;
+    const frame = document.createElement('canvas');
+    frame.width = w; frame.height = h;
+    frame.getContext('2d').drawImage(this.video,0,0);
+    return frame;
+  }
+  snapshot(region, full = this.copyFrame()) {
+    if (!full) return null;
+    const crop = document.createElement('canvas');
+    const area = region || this.crop;
+    if (area) {
+      crop.width = area.w; crop.height = area.h;
+      crop.getContext('2d').drawImage(full,area.x,area.y,area.w,area.h,0,0,area.w,area.h);
+    }
+    const compress = canvas => new Promise(resolve => {
+      if (!canvas || !canvas.width || !canvas.height) { resolve(null); return; }
+      canvas.toBlob(resolve,'image/jpeg',.82);
+    });
+    return Promise.all([compress(full), area ? compress(crop) : null]).then(([original,plate]) => ({original,plate}));
+  }
+}
+
+class OCREngine {
+  constructor(diagnostics) {
+    this.diagnostics = diagnostics;
+    this.canvas = document.createElement('canvas');
+    this.context = this.canvas.getContext('2d',{willReadFrequently:true});
+  }
+  async loadLibrary() {
+    if (globalThis.Tesseract) return;
+    await new Promise((resolve,reject) => {
+      const script = document.createElement('script');
+      const fail = () => { clearTimeout(timer); script.remove(); reject(new Error('OCR-bibliotheek kon niet worden geladen.')); };
+      const timer = setTimeout(fail,12000);
+      script.src = OCR_SCRIPT;
+      script.crossOrigin = 'anonymous';
+      script.onload = () => { clearTimeout(timer); resolve(); };
+      script.onerror = fail;
+      document.head.append(script);
+    });
+  }
+  load() {
+    if (this.worker) return Promise.resolve(this.worker);
+    if (this.loading) return this.loading;
+    this.loading = (async () => {
+      await this.loadLibrary();
+      let worker, timer, rejectWorker;
+      let expired = false;
+      const failure = new Promise((_,reject) => { rejectWorker = reject; });
+      const configure = (async () => {
+        worker = await Tesseract.createWorker('eng', 1, {
+          cacheMethod:'none',
+          workerPath:CDN + 'tesseract.js@6.0.1/dist/worker.min.js',
+          corePath:CDN + 'tesseract.js-core@6.0.0',
+          langPath:CDN + '@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+          errorHandler:error => {
+            if (this.worker && this.worker === worker) this.rejectRecognition?.(new Error('OCR-worker onderbroken.'));
+            else rejectWorker(new Error('OCR-worker kon niet starten: ' + plain(error?.message || String(error))));
+          }
+        });
+        if (expired) { await worker.terminate(); throw new Error('OCR-initialisatie verlopen.'); }
+        await worker.setParameters({tessedit_pageseg_mode:Tesseract.PSM.SINGLE_LINE,
+          tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-',user_defined_dpi:'150'});
+        return worker;
+      })();
+      const timeout = new Promise((_,reject) => { timer = setTimeout(() => reject(new Error('OCR-initialisatie duurde te lang.')),45000); });
+      try { this.worker = await Promise.race([configure,timeout,failure]); return this.worker; }
+      catch (error) { expired = true; if (worker) await worker.terminate(); throw error; }
+      finally { clearTimeout(timer); }
+    })().finally(() => { this.loading = null; });
+    return this.loading;
+  }
+  // Beperk het pixelbudget en zoek een brede gele regio binnen het zichtbare kader.
+  prepare(video, area) {
+    const width = Math.min(780, Math.max(480,area.w));
+    const height = Math.max(1,Math.round(area.h*width/area.w));
+    this.canvas.width = width; this.canvas.height = height;
+    this.context.drawImage(video,area.x,area.y,area.w,area.h,0,0,width,height);
+    let image = this.context.getImageData(0,0,width,height);
+    let minX = width, minY = height, maxX = 0, maxY = 0, count = 0;
+    for (let y=0;y<height;y+=2) for (let x=0;x<width;x+=2) {
+      const i = (y*width+x)*4;
+      const [r,g,b] = [image.data[i],image.data[i+1],image.data[i+2]];
+      if (r > 110 && g > 85 && r >= g*.92 && g-b > 32 && r-b > 42) {
+        minX = Math.min(minX,x); maxX = Math.max(maxX,x);
+        minY = Math.min(minY,y); maxY = Math.max(maxY,y); count++;
+      }
+    }
+    const yellowWidth = maxX-minX, yellowHeight = maxY-minY;
+    let plateArea = null;
+    if (yellowWidth > width*.25 && yellowHeight > 8 && yellowWidth/yellowHeight > 2.4 && count*4 > yellowWidth*yellowHeight*.31) {
+      const x = Math.max(0,minX-4), y = Math.max(0,minY-3);
+      const w = Math.min(width-x,yellowWidth+10), h = Math.min(height-y,yellowHeight+8);
+      image = this.context.getImageData(x,y,w,h);
+      plateArea = {x:area.x+Math.round(x/width*area.w),y:area.y+Math.round(y/height*area.h),
+        w:Math.round(w/width*area.w),h:Math.round(h/height*area.h)};
+      this.canvas.width = w+18; this.canvas.height = h+18;
+      this.context.fillStyle = '#fff';
+      this.context.fillRect(0,0,this.canvas.width,this.canvas.height);
+    }
+    const w = image.width,h = image.height;
+    const gray = new Float32Array(w*h), smooth = new Float32Array(w*h);
+    let sum = 0;
+    for (let i=0;i<gray.length;i++) {
+      const j = i*4;
+      gray[i] = image.data[j]*.30 + image.data[j+1]*.59 + image.data[j+2]*.11;
+      sum += gray[i];
+    }
+    for (let i=0;i<gray.length;i++) {
+      if (i < w || i >= gray.length-w || i%w === 0 || i%w === w-1) smooth[i] = gray[i];
+      else smooth[i] = (gray[i]*4 + gray[i-1]+gray[i+1]+gray[i-w]+gray[i+w])/8;
+    }
+    const midpoint = Math.max(90,Math.min(170,sum/gray.length));
+    for (let i=0;i<gray.length;i++) {
+      const sharpened = gray[i] + (gray[i]-smooth[i])*.35;
+      const value = (sharpened-midpoint)*1.58+135;
+      const j = i*4;
+      image.data[j] = image.data[j+1] = image.data[j+2] = value;
+    }
+    const offset = plateArea ? 9 : 0;
+    this.context.putImageData(image,offset,offset);
+    return plateArea;
+  }
+  async recognize(video, area) {
+    if (this.busy) return null;
+    this.busy = true;
+    let timer;
+    try {
+      const worker = await this.load();
+      const start = performance.now();
+      const plateArea = this.prepare(video,area);
+      try {
+        const deadline = new Promise((_,reject) => {
+          this.rejectRecognition = reject;
+          timer = setTimeout(() => reject(new Error('OCR-verwerking duurde te lang.')),12000);
+        });
+        const {data} = await Promise.race([worker.recognize(this.canvas),deadline]);
+        const candidates = data.text.trim().split(/\n+/).map(line => PlateValidator.fromOCR(line,Number(data.confidence)||0)).filter(Boolean);
+        if (candidates.length !== 1) return null;
+        return {...candidates[0],area:plateArea || area};
+      } catch (error) {
+        await this.close();
+        throw error;
+      } finally { this.diagnostics.measure('ocr',performance.now()-start); }
+    } finally { this.rejectRecognition = null; clearTimeout(timer); this.busy = false; }
+  }
+  async close() {
+    const worker = this.worker;
+    this.worker = null;
+    if (worker) await worker.terminate();
+  }
+}
+
+class StorageManager {
+  constructor() { this.name = 'rdw-anpr-1'; }
+  open() {
+    if (this.opening) return this.opening;
+    this.opening = new Promise((resolve,reject) => {
+      if (!globalThis.indexedDB) { reject(new Error('IndexedDB is niet beschikbaar.')); return; }
+      const request = indexedDB.open(this.name,1);
+      request.onupgradeneeded = () => {
+        for (const name of ['hits','photos']) request.result.createObjectStore(name,{keyPath:'id'});
+      };
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => { db.close(); this.opening = null; };
+        resolve(db);
+      };
+      request.onerror = () => reject(request.error);
+    }).catch(error => { this.opening = null; throw error; });
+    return this.opening;
+  }
+  async transaction(names, mode, action) {
+    const db = await this.open();
+    return new Promise((resolve,reject) => {
+      const tx = db.transaction(names,mode);
+      let result;
+      tx.oncomplete = () => resolve(result);
+      tx.onabort = () => reject(tx.error || new Error('Opslagactie afgebroken.'));
+      try { action(tx,value => { result = value; }); }
+      catch (error) { tx.abort(); reject(error); }
+    });
+  }
+  list(name) {
+    return this.transaction([name],'readonly',(tx,set) => {
+      const request = tx.objectStore(name).getAll();
+      request.onsuccess = () => set(request.result);
+    });
+  }
+  save(hit, photo) {
+    return this.transaction(['hits','photos'],'readwrite',tx => {
+      tx.objectStore('hits').put(hit);
+      if (photo) tx.objectStore('photos').put(photo);
+    });
+  }
+  deleteHit(id) {
+    return this.transaction(['hits','photos'],'readwrite',tx => {
+      tx.objectStore('hits').delete(id);
+      tx.objectStore('photos').delete(id);
+    });
+  }
+  deletePhoto(id, part) {
+    return this.transaction(['photos'],'readwrite',tx => {
+      const photos = tx.objectStore('photos');
+      if (!part) { photos.delete(id); return; }
+      const request = photos.get(id);
+      request.onsuccess = () => {
+        const photo = request.result;
+        if (!photo) return;
+        delete photo[part];
+        if (photo.original || photo.plate) photos.put(photo);
+        else photos.delete(id);
+      };
+    });
+  }
+  clear(includeHits) {
+    return this.transaction(['hits','photos'],'readwrite',tx => {
+      if (includeHits) tx.objectStore('hits').clear();
+      tx.objectStore('photos').clear();
+    });
+  }
+  purge(days, now = Date.now()) {
+    const cutoff = now - days*DAY;
+    return this.transaction(['hits','photos'],'readwrite',tx => {
+      const hits = tx.objectStore('hits'), photos = tx.objectStore('photos');
+      const stale = hits.openCursor();
+      stale.onsuccess = () => {
+        const cursor = stale.result;
+        if (!cursor) return;
+        if (cursor.value.at < cutoff) { photos.delete(cursor.key); cursor.delete(); }
+        cursor.continue();
+      };
+      const oldPhotos = photos.openCursor();
+      oldPhotos.onsuccess = () => {
+        const cursor = oldPhotos.result;
+        if (!cursor) return;
+        if (cursor.value.at < cutoff) cursor.delete();
+        cursor.continue();
+      };
+    });
+  }
+}
+
+class LocationManager {
+  get() {
+    return new Promise((resolve,reject) => {
+      if (!navigator.geolocation || !isSecureContext) { reject(new Error('GPS is niet beschikbaar in deze browsercontext.')); return; }
+      navigator.geolocation.getCurrentPosition(({coords,timestamp}) =>
+        resolve({latitude:coords.latitude,longitude:coords.longitude,accuracy:coords.accuracy,at:timestamp}),
+        error => reject(new Error(error.code === 1 ? 'GPS-toegang geweigerd.' : 'GPS-positie niet beschikbaar.')),
+        {enableHighAccuracy:false,maximumAge:0,timeout:8500});
+    });
+  }
+}
+
+class RecognitionGate {
+  constructor() { this.seen = new Map(); this.previous = null; }
+  observe(candidate, settings, now = Date.now()) {
+    const minimum = candidate?.corrected ? Math.max(85,settings.confidence) : settings.confidence;
+    if (!candidate || candidate.score < minimum) { this.previous = null; return false; }
+    const last = this.previous;
+    const count = last?.plate === candidate.plate && now-last.at <= Math.max(10000,settings.interval*3+12000) ? last.count+1 : 1;
+    this.previous = {plate:candidate.plate,count,at:now};
+    for (const [plate,at] of this.seen) if (now-at >= settings.dedupMinutes*60000) this.seen.delete(plate);
+    if (count < Math.max(settings.repeats,candidate.corrected ? 3 : 1)) return false;
+    if (settings.dedup && this.seen.has(candidate.plate)) return false;
+    this.previous = null;
+    return true;
+  }
+  checked(plate, now = Date.now()) {
+    if (this.seen.size >= 300) this.seen.delete(this.seen.keys().next().value);
+    this.seen.set(plate,now);
+  }
+}
+const ICONS = {
+  scan:'M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M7 12h10',
+  flag:'M5 21V4m0 1c5-5 9 4 15 0v10c-6 4-10-5-15 0',
+  search:'M21 21l-5-5m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
+  photo:'M3 5h18v14H3zm0 11 5-5 4 4 3-3 6 6M16 9h.01',
+  settings:'M5 4v16m7-16v16m7-16v16M3 8h4m3 8h4m3-6h4',
+  camera:'M3 7h4l2-3h6l2 3h4v13H3zm13 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  play:'m8 4 13 8-13 8z',
+  expand:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6'
+};
+const node = (tag, text, cls) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (cls) element.className = cls;
+  return element;
+};
+const button = (label, action, cls) => {
+  const element = node('button',label,cls);
+  element.type = 'button';
+  element.addEventListener('click',action);
+  return element;
+};
+const option = (value,label) => {
+  const element = node('option',label);
+  element.value = value;
+  return element;
+};
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg'), path = document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('aria-hidden','true');
+  path.setAttribute('d',ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+function plateNode(plate, small = false) {
+  const element = node('span',undefined,'plate' + (small ? ' small' : ''));
+  element.append(node('span','NL','nl'),node('span',plate ? PlateValidator.format(plate) : '—','digits'));
+  return element;
+}
+function dataRows(entries) {
+  return entries.map(([label,value]) => {
+    const row = node('div');
+    row.append(node('dt',label),node('dd',value || 'Niet beschikbaar'));
+    return row;
+  });
+}
+function notices(result) {
+  const elements = (result?.alerts || []).filter(alert => alert.show).map(alert => node('div',alert.label,'notice '+alert.color));
+  if (result?.missing?.length) elements.push(node('div','Ontbrekende informatie: '+result.missing.join(', ')+'.','notice blue'));
+  if (result?.error) elements.push(node('div',result.error,'notice red'));
+  return elements;
+}
+function checkbox(label, checked = false) {
+  const wrapper = node('label',undefined,'check');
+  const input = node('input');
+  input.type = 'checkbox';
+  input.checked = checked;
+  wrapper.append(input,document.createTextNode(' '+label));
+  return {wrapper,input};
+}
+const CASES = {
+  mixed:['QQ00QQ','APK verlopen, WAM, export, tenaamstelling en terugroepactie',{apk:-1,wam_verzekerd:'Nee',export_indicator:'Ja',tenaamstellen_mogelijk:'Nee',openstaande_terugroepactie_indicator:'Ja'}],
+  soon:['QQ01QQ','APK binnen korte termijn',{apk:'short'}],
+  later:['QQ02QQ','APK binnen lange termijn',{apk:'long'}],
+  clear:['QQ03QQ','Geen afwijkingen',{apk:400}],
+  unknown:['QQ04QQ','Onbekend kenteken',null],
+  missing:['QQ05QQ','Ontbrekende gegevens',{apk:null,wam_verzekerd:''}],
+  fault:['QQ06QQ','Technische fout',false]
+};
+function simulated(key,settings) {
+  const [plate,,scenario] = CASES[key];
+  if (scenario === false) throw new Error('Gesimuleerde RDW-time-out.');
+  if (scenario === null) return {vehicle:null,at:Date.now(),cached:false};
+  const {apk,...overrides} = scenario;
+  const offset = apk === 'short' ? Math.min(2,settings.shortApk) : apk === 'long' ? settings.shortApk+1 : apk;
+  const expiry = offset === null ? '' : new Date(Date.parse(dayKey())+offset*DAY).toISOString().slice(0,10);
+  return {at:Date.now(),cached:false,vehicle:{kenteken:plate,merk:'FICTIEF',handelsbenaming:'Testvoertuig',voertuigsoort:'Personenauto',
+    wam_verzekerd:'Ja',export_indicator:'Nee',tenaamstellen_mogelijk:'Ja',openstaande_terugroepactie_indicator:'Nee',
+    vervaldatum_apk:expiry,...overrides}};
+}
+const emptyStats = () => ({recognized:0,successful:0,clean:0,hits:0,failed:0});
+
+class UIManager {
+  constructor() {
+    this.settings = new SettingsManager();
+    this.diagnostics = new DiagnosticsManager();
+    this.storage = new StorageManager();
+    this.rdw = new RDWClient(this.diagnostics);
+    this.ocr = new OCREngine(this.diagnostics);
+    this.location = new LocationManager();
+    this.audio = new AudioManager(this.settings);
+    this.camera = new CameraManager($('video'),$('viewport'),$('frame'),() => {
+      this.stop('Camera onderbroken');
+      this.report('De camera is onderbroken. Start de scanner opnieuw.');
+    });
+    this.gate = new RecognitionGate();
+    this.stats = emptyStats();
+    this.pending = new Map();
+    this.hits = [];
+    this.testHits = [];
+    this.selected = new Set();
+    this.urls = [];
+    this.mode = 'off';
+    this.page = 'scanner';
+    this.refreshId = 0;
+    this.storageState = 'Onbekend';
+    this.scanId = 0;
+    query('[data-icon]').forEach(element => element.replaceChildren(icon(element.dataset.icon)));
+    this.bind();
+    this.syncSettings();
+    this.devices();
+    this.drawLatest();
+    this.drawStatus();
+    this.drawStats();
+    this.refresh(true);
+    setInterval(() => {
+      if (!document.hidden) {
+        this.prunePending();
+        this.rdw.expire();
+        this.refresh(true);
+      }
+    },60000);
+    if (this.settings.error) this.report('Instellingen konden niet worden gelezen.');
+  }
+  get config() { return this.settings.value; }
+  bind() {
+    query('[data-page]').forEach(element => element.onclick = () => this.go(element.dataset.page));
+    query('[data-go]').forEach(element => element.onclick = () => this.go(element.dataset.go));
+    $('start').onclick = () => this.start();
+    $('pause').onclick = () => this.togglePause();
+    $('stop').onclick = () => this.stop();
+    $('next-camera').onclick = () => this.switchCamera();
+    $('fullscreen').onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await $('viewport').requestFullscreen();
+      } catch { this.feedback('Volledig scherm is niet beschikbaar.'); }
+    };
+    $('torch').onclick = async () => {
+      try { await this.camera.toggleTorch(); this.drawStatus(); }
+      catch { this.report('De zaklamp kon niet worden ingesteld.'); }
+    };
+    $('manual-photo').onclick = () => this.manualPhoto();
+    $('lookup-form').onsubmit = event => { event.preventDefault(); this.search(); };
+    $('lookup-plate').onchange = () => {
+      const field = $('lookup-plate');
+      field.value = PlateValidator.format(PlateValidator.normalize(field.value));
+    };
+    $('simulate').onclick = () => this.simulate();
+    $('csv').onclick = () => this.export('csv');
+    $('json').onclick = () => this.export('json');
+    $('delete-photos').onclick = () => this.deleteData('photos');
+    $('delete-hits').onclick = () => this.deleteData('hits');
+    $('delete-all').onclick = () => this.deleteData('all');
+    $('probe-rdw').onclick = async () => {
+      $('probe-rdw').disabled = true;
+      try { await this.rdw.probe(); this.feedback('RDW Open Data is bereikbaar.'); }
+      catch (error) { this.report(error.message); }
+      finally { $('probe-rdw').disabled = false; this.drawStatus(); }
+    };
+    $('probe-ocr').onclick = async () => {
+      $('probe-ocr').disabled = true;
+      try { await this.ocr.load(); this.feedback('OCR-engine geladen.'); }
+      catch (error) { this.report(error.message); }
+      finally { $('probe-ocr').disabled = false; this.drawDiagnostics(); }
+    };
+    query('#filters input, #filters select').forEach(element => element.oninput = () => this.drawHits());
+    $('filter-type').replaceChildren(option('','Alle'),...Object.entries(TRIGGERS).map(([id,[label]]) => option(id,label)));
+    $('simulation').replaceChildren(...Object.entries(CASES).map(([id,[,label]]) => option(id,label)));
+    $('sound-tests').replaceChildren(...Object.entries(SOUNDS).map(([tone,label]) =>
+      button(label,async () => { await this.audio.unlock(); this.audio.play(tone,true); })));
+    query('[data-setting]').forEach(element => element.onchange = () => this.changeSetting(element));
+    globalThis.addEventListener('online',() => this.drawStatus());
+    globalThis.addEventListener('offline',() => this.drawStatus());
+    globalThis.addEventListener('pagehide',() => { this.stop(); this.ocr.close().catch(() => {}); });
+    document.addEventListener('visibilitychange',() => {
+      if (document.hidden && this.mode !== 'off') this.stop('Camera gestopt · tabblad verborgen');
+      else if (!document.hidden) this.refresh(true);
+    });
+    $('video').addEventListener('resize',() => this.camera.layout());
+    if (globalThis.ResizeObserver) new ResizeObserver(() => this.camera.layout()).observe($('viewport'));
+    else globalThis.addEventListener('resize',() => this.camera.layout());
+  }
+  feedback(message) {
+    $('feedback').textContent = message;
+    $('feedback').hidden = false;
+    clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = setTimeout(() => { $('feedback').hidden = true; },5500);
+  }
+  report(message) { this.diagnostics.error(message); this.feedback(message); this.drawDiagnostics(); }
+  go(page) {
+    if (this.page === 'scanner' && page !== 'scanner') this.stop();
+    if (this.page === 'search' && page !== 'search') this.clearSearch();
+    if (this.page === 'photos' && page !== 'photos') this.clearUrls();
+    this.page = page;
+    query('main > section').forEach(section => { section.hidden = section.id !== 'page-'+page; });
+    query('nav button').forEach(control => {
+      if (control.dataset.page === page || (page === 'diagnostics' && control.dataset.page === 'settings')) control.setAttribute('aria-current','page');
+      else control.removeAttribute('aria-current');
+    });
+    if (page === 'hits') this.drawHits();
+    if (page === 'photos') this.drawPhotos();
+    if (page === 'diagnostics') this.drawDiagnostics();
+    if (page === 'settings') this.devices();
+    if (page === 'scanner') { this.drawLatest(); this.drawHits(); }
+    globalThis.scrollTo(0,0);
+  }
+  async devices() {
+    const devices = await this.camera.list();
+    const select = $('camera-choice');
+    select.replaceChildren(option('','Automatisch · achtercamera'));
+    devices.forEach((device,i) => {
+      if (device.deviceId) select.append(option(device.deviceId,device.label || 'Camera '+(i+1)));
+    });
+    if (this.config.deviceId && !devices.some(device => device.deviceId === this.config.deviceId))
+      select.append(option(this.config.deviceId,'Eerder gekozen camera'));
+    select.value = this.config.deviceId;
+    this.drawStatus();
+  }
+  syncSettings() {
+    document.documentElement.dataset.theme = this.config.theme;
+    query('[data-setting]').forEach(element => {
+      const value = this.config[element.dataset.setting];
+      if (element.type === 'checkbox') element.checked = value;
+      else element.value = value;
+    });
+    $('test-banner').hidden = $('test-console').hidden = !this.config.test;
+    this.drawTriggerSettings();
+  }
+  changeSetting(element) {
+    const key = element.dataset.setting;
+    const value = element.type === 'checkbox' ? element.checked :
+      typeof this.config[key] === 'number' ? (element.value === '' ? this.config[key] : Number(element.value)) : element.value;
+    if (key === 'test' && value !== this.config.test) {
+      this.stop();
+      this.clearSearch();
+      this.pending.clear();
+      this.selected.clear();
+      this.testHits = [];
+      this.latest = null;
+      this.stats = emptyStats();
+      this.gate = new RecognitionGate();
+    }
+    try { this.settings.set(key,value); }
+    catch { this.report('Instellingen konden niet duurzaam worden opgeslagen.'); }
+    if (key === 'retention') this.refresh(true);
+    if (key === 'photos' && !value) for (const candidate of this.pending.values()) candidate.capture = null;
+    this.syncSettings();
+    this.devices();
+    this.drawStats();
+    this.drawLatest();
+    this.drawHits();
+    this.drawStatus();
+  }
+  drawTriggerSettings() {
+    const table = node('table'), head = node('thead'), body = node('tbody'), heading = node('tr');
+    for (const label of ['Signaal','Actief','Melding','Geluid','Signaaltoon','Hit','Foto-optie','Prioriteit']) {
+      const cell = node('th',label); cell.scope = 'col'; heading.append(cell);
+    }
+    head.append(heading); table.append(head,body);
+    for (const [id,[label,color]] of Object.entries(TRIGGERS)) {
+      const row = node('tr'), title = node('th',label,color);
+      title.scope = 'row'; row.append(title);
+      for (const [key,caption] of [['enabled','Actief'],['show','Melding'],['audio','Geluid'],['tone','Signaaltoon'],['hit','Hit'],['photo','Foto-optie'],['priority','Prioriteit']]) {
+        const cell = node('td'), values = key === 'tone' ? SOUNDS : key === 'priority' ? Object.fromEntries(PRIORITIES.map(item => [item,item])) : null;
+        const field = node(values ? 'select' : 'input');
+        field.setAttribute('aria-label',caption+' · '+label);
+        if (values) {
+          field.append(...Object.entries(values).map(([value,name]) => option(value,name)));
+          field.value = this.config.triggers[id][key];
+        } else { field.type = 'checkbox'; field.checked = this.config.triggers[id][key]; }
+        field.onchange = () => {
+          try { this.settings.trigger(id,key,values ? field.value : field.checked); }
+          catch { this.report('Triggerinstelling kon niet duurzaam worden opgeslagen.'); }
+        };
+        cell.append(field); row.append(cell);
+      }
+      body.append(row);
+    }
+    $('trigger-settings').replaceChildren(table);
+  }
+  drawStatus() {
+    const status = this.config.test ? 'Simulatie' : this.cameraLabel || 'Camera uit';
+    const color = this.mode === 'active' ? 'green' : this.mode === 'paused' || this.mode === 'starting' ? 'orange' : 'muted';
+    $('camera-status').className = 'pill '+color;
+    $('camera-status').textContent = status;
+    $('camera-message').hidden = Boolean(this.camera.track);
+    $('camera-message').lastElementChild.textContent = this.config.test ? 'Testmodus · geen camera' : status;
+    $('start').disabled = this.config.test || this.mode !== 'off';
+    $('pause').disabled = !['active','paused'].includes(this.mode);
+    $('pause').textContent = this.mode === 'paused' ? 'Hervatten' : 'Pauzeren';
+    $('stop').disabled = this.mode === 'off';
+    $('fullscreen').disabled = !$('viewport').requestFullscreen;
+    $('next-camera').disabled = !this.camera.track || this.mode === 'starting' || this.camera.devices.filter(device => device.deviceId).length < 2;
+    $('torch').disabled = !this.camera.capabilities.torch;
+    $('torch').textContent = this.camera.torch ? 'Zaklamp uit' : 'Zaklamp';
+    $('manual-photo').disabled = !this.camera.track || !this.config.photos;
+    this.badge($('internet'),navigator.onLine ? 'Internet online' : 'Geen internet',navigator.onLine ? 'green' : 'orange');
+    this.badge($('rdw-status'),this.config.test ? 'RDW-gegevens gesimuleerd' : 'RDW · '+this.rdw.health,
+      this.config.test ? 'orange' : this.rdw.health === 'Bereikbaar' ? 'green' : this.rdw.health === 'Onbereikbaar' ? 'red' : 'muted');
+    this.drawDiagnostics();
+  }
+  badge(element,label,color) {
+    element.className = 'pill '+color;
+    element.replaceChildren(node('span',undefined,'dot'),document.createTextNode(label));
+  }
+  drawDiagnostics() {
+    if (this.page !== 'diagnostics') return;
+    $('diagnostic-data').replaceChildren(...dataRows([
+      ['Applicatieversie',VERSION],['Browser',navigator.userAgent],['Beveiligde context',isSecureContext ? 'Ja' : 'Nee'],
+      ['Camera-API',navigator.mediaDevices?.getUserMedia ? 'Beschikbaar' : 'Onbeschikbaar'],
+      ['Camera',this.cameraLabel || 'Camera uit'],['GPS-API',navigator.geolocation && isSecureContext ? 'Beschikbaar' : 'Onbeschikbaar'],
+      ['OCR-engine',this.ocr.worker ? 'Geladen' : this.ocr.loading ? 'Wordt geladen' : 'Niet geladen'],
+      ['RDW API',this.rdw.health],['IndexedDB',this.storageState],['Gemiddelde OCR-tijd',this.diagnostics.average('ocr')],
+      ['Gemiddelde RDW-responstijd',this.diagnostics.average('rdw')],['Laatste technische fout',this.diagnostics.last]
+    ]));
+  }
+  drawStats() {
+    const labels = [['recognized','Herkende kentekens'],['successful','RDW geslaagd'],['clean','Zonder hit'],['hits','Hits bevestigd'],['failed','RDW mislukt']];
+    $('stats').replaceChildren(...labels.map(([key,label]) => {
+      const stat = node('div',undefined,'panel stat');
+      stat.append(node('strong',this.stats[key]),node('small',label));
+      return stat;
+    }));
+  }
+  drawLatest() {
+    const latest = this.latest;
+    $('latest-plate').replaceChildren(plateNode(latest?.plate));
+    $('latest-model').textContent = latest?.model || (latest ? 'Voertuiggegevens niet beschikbaar.' : 'Wacht op een herkenning.');
+    $('confidence').textContent = latest?.score == null ? '— %' : Math.round(latest.score)+'% OCR';
+    $('latest-alerts').replaceChildren(...notices(latest));
+    $('latest-time').textContent = latest?.at ? when(latest.at)+(latest.cached ? ' · cache' : '') : '—';
+    const candidate = latest?.pendingId && this.pending.get(latest.pendingId);
+    $('scan-review').replaceChildren(...(candidate ? [button('Hit beoordelen',() => this.review(candidate),'primary')] : []));
+  }
+  stop(label = 'Camera uit') {
+    clearTimeout(this.scanTimer);
+    this.scanId++;
+    this.scanAbort?.abort();
+    this.scanAbort = null;
+    this.camera.stop();
+    this.gate.previous = null;
+    this.mode = 'off';
+    this.cameraLabel = label;
+    this.drawStatus();
+  }
+  async start(deviceId) {
+    if (this.config.test || document.hidden || this.page !== 'scanner') return;
+    this.stop();
+    const id = this.scanId;
+    this.mode = 'starting';
+    this.cameraLabel = 'Wacht op camera';
+    this.audio.unlock();
+    this.drawStatus();
+    try {
+      if (!await this.camera.start(this.config,deviceId) || id !== this.scanId) return;
+      this.camera.layout();
+      this.devices();
+      this.cameraLabel = 'Camera actief · OCR laden';
+      this.drawStatus();
+      await this.ocr.load();
+      if (id !== this.scanId) return;
+      this.mode = 'active';
+      this.cameraLabel = 'Camera en OCR actief';
+      this.scanAbort = new AbortController();
+      this.drawStatus();
+      this.scheduleScan(id,0);
+    } catch (error) {
+      if (id !== this.scanId) return;
+      const messages = {NotAllowedError:'Cameratoegang geweigerd.',NotFoundError:'Geen geschikte camera gevonden.',
+        NotReadableError:'Camera is bezet of niet beschikbaar.',OverconstrainedError:'De geselecteerde camera of instelling is niet beschikbaar.'};
+      this.stop('Camera gestopt');
+      this.report(messages[error.name] || error.message);
+    }
+  }
+  async switchCamera() {
+    const choices = this.camera.devices.filter(device => device.deviceId);
+    if (choices.length < 2) return;
+    const current = this.camera.track?.getSettings().deviceId;
+    const index = choices.findIndex(device => device.deviceId === current);
+    const next = choices[(index+1)%choices.length].deviceId;
+    await this.start(next);
+  }
+  togglePause() {
+    if (this.mode === 'active') {
+      clearTimeout(this.scanTimer);
+      this.scanId++;
+      this.scanAbort?.abort();
+      this.gate.previous = null;
+      this.mode = 'paused';
+      this.cameraLabel = 'Scan gepauzeerd';
+    } else if (this.mode === 'paused') {
+      this.audio.unlock();
+      this.mode = 'active';
+      this.cameraLabel = 'Camera en OCR actief';
+      this.scanAbort = new AbortController();
+      this.scheduleScan(this.scanId,0);
+    }
+    this.drawStatus();
+  }
+  scheduleScan(id, interval = this.config.interval) {
+    if (id === this.scanId && this.mode === 'active') this.scanTimer = setTimeout(() => this.scan(id),interval);
+  }
+  async scan(id) {
+    if (id !== this.scanId || this.mode !== 'active') return;
+    const signal = this.scanAbort.signal;
+    let interval = this.config.interval;
+    try {
+      if (navigator.onLine === false) { interval = Math.max(interval,4000); this.gate.previous = null; return; }
+      if (!this.camera.crop || this.camera.video.readyState < 2 || this.ocr.busy) return;
+      const frame = this.config.photos ? this.camera.copyFrame() : null;
+      const area = this.camera.crop;
+      const candidate = await this.ocr.recognize(frame || this.camera.video,area);
+      if (id !== this.scanId) return;
+      if (!this.gate.observe(candidate,this.config)) {
+        if (candidate && !this.latest?.at && !this.latest?.pendingId) {
+          this.latest = {plate:candidate.plate,score:candidate.score,model:'Kandidaat · wacht op voldoende zekerheid.'};
+          this.drawLatest();
+        }
+        return;
+      }
+      const capture = frame ? () => this.camera.snapshot(candidate.area,frame) : null;
+      await this.scannerLookup(candidate,capture,signal);
+      if (this.latest?.error) interval = Math.max(interval,this.latest.error.includes('beperkt') ? 20000 : 4500);
+    } catch (error) {
+      if (id === this.scanId) {
+        this.stop('Camera gestopt · OCR-fout');
+        this.report(error.message);
+        this.audio.play('error');
+      }
+    } finally { this.scheduleScan(id,interval); }
+  }
+  async scannerLookup(candidate,capture,signal,scenario) {
+    const {plate,score} = candidate;
+    this.stats.recognized++;
+    try {
+      const response = scenario ? simulated(scenario,this.config) : await this.rdw.lookup(plate,signal);
+      if (signal?.aborted) return;
+      this.gate.checked(plate);
+      const result = AlertEngine.evaluate(response.vehicle,this.config);
+      const model = [response.vehicle?.merk,response.vehicle?.handelsbenaming].filter(Boolean).join(' ');
+      this.latest = {plate,score,model,...response,...result};
+      if (!response.cached) this.stats.successful++;
+      if (result.alerts.some(alert => alert.hit)) {
+        this.latest.pendingId = this.stage(this.latest,capture?.(),Boolean(scenario)).id;
+      } else if (!response.cached) this.stats.clean++;
+      this.playAlerts(result);
+    } catch (error) {
+      if (signal?.aborted || error.name === 'AbortError') return;
+      this.latest = {plate,score,error:error.message,at:Date.now()};
+      this.stats.failed++;
+      this.diagnostics.error(error.message);
+      this.audio.play('error');
+    } finally {
+      if (!signal?.aborted) {
+        this.drawLatest(); this.drawStats(); this.drawHits(); this.drawStatus();
+      }
+    }
+  }
+  async simulate() {
+    if (!this.config.test) return;
+    this.audio.unlock();
+    const scenario = $('simulation').value, plate = CASES[scenario][0];
+    const candidate = {plate,score:98};
+    for (let i=0;i<this.config.repeats;i++) {
+      if (this.gate.observe(candidate,this.config)) { await this.scannerLookup(candidate,null,null,scenario); return; }
+    }
+    this.feedback('Dubbele herkenning geblokkeerd voor '+PlateValidator.format(plate)+'.');
+  }
+  playAlerts(result, recognition = true) {
+    const tones = [...new Set(result.alerts.filter(alert => alert.audio).map(alert => alert.tone))];
+    if (tones.length) {
+      this.audio.play(tones[0]);
+      const test = this.config.test;
+      const scan = this.scanId;
+      tones.slice(1).forEach((tone,index) => setTimeout(() => {
+        if (!document.hidden && this.config.test === test && this.scanId === scan) this.audio.play(tone);
+      },550*(index+1)));
+    } else if (recognition) this.audio.play('success');
+  }
+  clearSearch() {
+    this.searchAbort?.abort();
+    $('search-out').replaceChildren();
+    $('lookup-plate').value = '';
+    $('lookup-submit').disabled = false;
+  }
+  async search() {
+    const plate = PlateValidator.normalize($('lookup-plate').value);
+    const out = $('search-out');
+    if (!PlateValidator.pattern(plate)) {
+      out.replaceChildren(node('div','Voer een plausibel Nederlands kenteken van zes tekens in.','notice orange'));
+      return;
+    }
+    this.searchAbort?.abort();
+    const controller = new AbortController();
+    this.searchAbort = controller;
+    const signal = controller.signal;
+    this.audio.unlock();
+    $('lookup-submit').disabled = true;
+    $('lookup-plate').value = PlateValidator.format(plate);
+    out.replaceChildren(node('div','Voertuiggegevens ophalen…','panel'));
+    try {
+      const test = this.config.test;
+      const scenario = Object.keys(CASES).find(key => CASES[key][0] === plate);
+      if (test && !scenario) throw new Error('Gebruik in testmodus een fictief kenteken van QQ-00-QQ t/m QQ-06-QQ.');
+      const response = test ? simulated(scenario,this.config) : await this.rdw.lookup(plate,signal);
+      if (signal.aborted) return;
+      const {vehicle,at,cached} = response;
+      const result = AlertEngine.evaluate(vehicle,this.config);
+      const card = node('div',undefined,'panel stack');
+      const info = node('div',undefined,'row spread');
+      info.append(plateNode(plate),node('span',when(at)+(cached ? ' · cache' : ''),'muted subtle'));
+      card.append(info);
+      const model = [vehicle?.merk,vehicle?.handelsbenaming].filter(Boolean).join(' ');
+      card.append(node('h2',model || 'Geen voertuiggegevens gevonden'),...notices(result));
+      if (vehicle) {
+        const data = node('dl',undefined,'data');
+        data.append(...dataRows(Object.entries(VEHICLE_FIELDS).map(([key,label]) => [label,vehicle[key]])));
+        card.append(data);
+      }
+      if (result.alerts.some(alert => alert.hit)) card.append(button('Beoordelen als hit',event => {
+        const candidate = this.stage({plate,model,vehicle,...result},null,test);
+        this.review(candidate);
+        event.currentTarget.disabled = true;
+      },'primary'));
+      out.replaceChildren(card);
+      this.playAlerts(result,false);
+    } catch (error) {
+      if (signal.aborted) return;
+      out.replaceChildren(node('div',error.message,'notice red'));
+      this.diagnostics.error(error.message);
+      this.audio.play('error');
+    } finally {
+      if (!signal.aborted) { $('lookup-submit').disabled = false; this.drawStatus(); }
+    }
+  }
+  prunePending() {
+    const cutoff = Date.now()-15*60000;
+    let changed = false;
+    for (const [id,hit] of this.pending) if (hit.at < cutoff) { this.pending.delete(id); changed = true; }
+    if (changed) { this.drawLatest(); if (this.page === 'hits') this.drawHits(); }
+  }
+  stage(result,capture,test) {
+    this.prunePending();
+    const existing = [...this.pending.values()].find(item => item.plate === result.plate && item.test === test);
+    if (existing) return existing;
+    while (this.pending.size >= 12) this.pending.delete(this.pending.keys().next().value);
+    const withCapture = [...this.pending.values()].filter(item => item.capture);
+    if (capture && withCapture.length >= 5) withCapture[0].capture = null;
+    const alerts = result.alerts.map(({id,label,color,priority,show,hit,photo}) => ({id,label,color,priority,show,hit,photo}));
+    const hit = {id:identified(),at:Date.now(),plate:result.plate,model:result.model || '',score:result.score ?? null,
+      alerts,priority:alerts.filter(alert => alert.hit)[0]?.priority || 'Laag',capture,test,status:'pending'};
+    this.pending.set(hit.id,hit);
+    this.drawHits();
+    return hit;
+  }
+  async manualPhoto() {
+    if (!this.config.photos) return;
+    const candidate = this.latest?.pendingId && this.pending.get(this.latest.pendingId);
+    if (!candidate) { this.feedback('Handmatige foto-opslag is beschikbaar bij een te beoordelen hit.'); return; }
+    const acknowledged = globalThis.confirm('Controleer of het huidige camerabeeld hetzelfde kenteken toont. Foto nemen voor hit '+PlateValidator.format(candidate.plate)+'?');
+    if (!acknowledged) return;
+    const capture = this.camera.snapshot();
+    if (!capture) { this.feedback('Geen cameraframe beschikbaar.'); return; }
+    const others = [...this.pending.values()].filter(item => item.id !== candidate.id && item.capture);
+    if (others.length >= 5) others[0].capture = null;
+    candidate.capture = capture;
+    this.review(candidate,true);
+  }
+  review(candidate,manual = false) {
+    if (!this.pending.has(candidate.id)) return;
+    const dialog = $('review-dialog');
+    if (dialog.open) dialog.close();
+    if (this.mode === 'active') this.togglePause();
+    const title = node('h2','Hit beoordelen');
+    dialog.setAttribute('aria-label','Hit beoordelen');
+    const caption = node('p','Vergelijk het kenteken met het voertuig. Bevestiging bewaart de registratie en gekozen bijlagen lokaal.','muted');
+    const notes = node('textarea');
+    notes.maxLength = 1000;
+    notes.rows = 3;
+    notes.setAttribute('aria-label','Opmerking');
+    notes.placeholder = 'Opmerking (optioneel)';
+    const photo = checkbox('Foto en beschikbare uitsnede bewaren',manual || candidate.alerts.some(alert => alert.photo));
+    const gps = checkbox('Eenmalig GPS-locatie vastleggen');
+    const layout = node('div',undefined,'stack');
+    layout.append(title,plateNode(candidate.plate),caption,...notices(candidate),notes);
+    if (!candidate.test && this.config.photos && candidate.capture) layout.append(photo.wrapper);
+    if (!candidate.test && this.config.gps) layout.append(gps.wrapper);
+    const controls = node('div',undefined,'toolbar');
+    const message = node('p',undefined,'muted');
+    message.setAttribute('role','status');
+    const cancel = button('Sluiten',() => dialog.close());
+    const discard = button('Verwerpen',() => {
+      this.pending.delete(candidate.id); dialog.close(); this.drawHits(); this.drawLatest();
+    },'danger');
+    const confirmButton = button('Hit bevestigen',async () => {
+      if (!this.pending.has(candidate.id)) { message.textContent = 'Deze waarneming is verlopen.'; return; }
+      confirmButton.disabled = cancel.disabled = discard.disabled = true;
+      dialog.oncancel = event => event.preventDefault();
+      message.textContent = 'Hit opslaan…';
+      try {
+        const {capture,...entry} = candidate;
+        const hit = {...entry,notes:notes.value.trim(),status:'open',confirmedAt:Date.now()};
+        let warning, attachment;
+        if (gps.wrapper.isConnected && gps.input.checked) {
+          try { hit.location = await this.location.get(); }
+          catch (error) { warning = error.message; }
+        }
+        if (photo.wrapper.isConnected && photo.input.checked && capture) {
+          const image = await capture;
+          if (image?.original) attachment = {id:hit.id,at:hit.at,...image};
+          else warning = 'Het cameraframe kon niet worden opgeslagen.';
+        }
+        if (hit.test) this.testHits.unshift(hit);
+        else await this.storage.save(hit,attachment);
+        this.pending.delete(hit.id);
+        this.stats.hits++;
+        dialog.close();
+        if (warning) this.report(warning+' Hit is bevestigd.');
+        else this.feedback('Hit bevestigd.');
+        this.drawStats(); this.drawLatest(); await this.refresh();
+      } catch (error) {
+        message.textContent = 'Opslaan mislukt: '+(error.name === 'QuotaExceededError' ? 'browseropslag is vol.' : error.message);
+        this.diagnostics.error(message.textContent);
+      } finally {
+        confirmButton.disabled = cancel.disabled = discard.disabled = false;
+        dialog.oncancel = null;
+      }
+    },'primary');
+    controls.append(confirmButton,discard,cancel);
+    layout.append(controls,message);
+    dialog.replaceChildren(layout);
+    if (dialog.showModal) dialog.showModal();
+    else dialog.setAttribute('open','');
+  }
+  activeHits() {
+    return [...this.pending.values(),...(this.config.test ? this.testHits : this.hits)]
+      .filter(hit => Boolean(hit.test) === this.config.test).sort((a,b) => b.at-a.at);
+  }
+  async refresh(purge = false) {
+    const id = ++this.refreshId;
+    try {
+      if (purge) await this.storage.purge(this.config.retention);
+      const hits = await this.storage.list('hits');
+      const photos = await this.storage.list('photos');
+      if (id !== this.refreshId) return;
+      this.hits = hits;
+      this.photoIndex = new Map(photos.map(photo => [photo.id,photo]));
+      this.storageState = 'Beschikbaar';
+    } catch (error) {
+      if (id !== this.refreshId) return;
+      this.storageState = 'Onbeschikbaar';
+      this.diagnostics.error('Lokale opslag: '+error.message);
+    }
+    const bytes = [...(this.photoIndex?.values() || [])].reduce((sum,photo) =>
+      sum+(photo.original?.size || 0)+(photo.plate?.size || 0),0);
+    const usage = this.storageState === 'Beschikbaar' ? this.hits.length+' bevestigde hits · '+(this.photoIndex?.size || 0)+' fotosets · '+mb(bytes) : 'Lokale opslag is onbeschikbaar.';
+    $('storage-usage').textContent = usage;
+    $('photo-usage').textContent = this.config.test ? 'Testmodus' : mb(bytes);
+    this.drawDiagnostics();
+    this.drawHits();
+    if (this.page === 'photos') this.drawPhotos();
+  }
+  drawHits() {
+    const all = this.activeHits();
+    if (this.page === 'scanner') {
+      const confirmed = all.filter(hit => hit.status !== 'pending').slice(0,4);
+      $('recent').replaceChildren(...(confirmed.length ? confirmed.map(hit => this.record(hit,true)) : [node('p','Nog geen bevestigde hits.','muted')]));
+    }
+    if (this.page !== 'hits') return;
+    const date = $('filter-date').value, plate = PlateValidator.normalize($('filter-plate').value),
+      type = $('filter-type').value, priority = $('filter-priority').value, status = $('filter-status').value;
+    const filtered = all.filter(hit => (!date || dayKey(new Date(hit.at)) === date) &&
+      (!plate || hit.plate.includes(plate)) && (!type || hit.alerts.some(alert => alert.id === type)) &&
+      (!priority || hit.priority === priority) && (!status || hit.status === status || (status === 'open' && hit.status === 'pending')));
+    $('hits-list').replaceChildren(...(filtered.length ? filtered.map(hit => this.record(hit)) : [node('p','Geen hits voor deze selectie.','panel muted')]));
+    this.exportButtons();
+  }
+  record(hit,compact = false) {
+    const record = node('article',undefined,'record stack');
+    const line = node('div',undefined,'row');
+    const pending = hit.status === 'pending';
+    if (!pending && !compact) {
+      const select = checkbox('Selecteer '+PlateValidator.format(hit.plate),this.selected.has(hit.id));
+      select.input.setAttribute('aria-label','Selecteer '+PlateValidator.format(hit.plate)+' voor export');
+      select.input.onchange = () => {
+        if (select.input.checked) this.selected.add(hit.id);
+        else this.selected.delete(hit.id);
+        this.exportButtons();
+      };
+      line.append(select.input);
+    }
+    line.append(plateNode(hit.plate,true),node('strong',hit.model || 'Voertuiggegevens ontbreken'),
+      node('span',hit.priority,'pill '+(hit.priority === 'Hoog' ? 'red' : hit.priority === 'Middel' ? 'orange' : 'muted')),
+      node('span',(hit.test ? 'Fictief · ' : '')+(pending ? 'Te beoordelen' : hit.status === 'done' ? 'Afgehandeld' : 'Bevestigd'),'pill muted'));
+    const signals = hit.alerts.filter(alert => alert.show).map(alert => alert.label);
+    record.append(line,node('p',when(hit.at)+' · '+(hit.score == null ? 'Handmatige invoer' : Math.round(hit.score)+'% OCR'),'muted subtle'));
+    if (signals.length) record.append(node('p',signals.join(' · ')));
+    if (compact) return record;
+    if (pending) {
+      record.append(button('Beoordelen',() => this.review(hit),'primary'));
+      return record;
+    }
+    const detail = node('details'), summary = node('summary','Details en afhandeling');
+    const body = node('div',undefined,'stack');
+    detail.append(summary,body);
+    const storedPhoto = this.photoIndex?.has(hit.id);
+    body.append(node('p','Foto: '+(storedPhoto ? 'beschikbaar bij Foto’s' : 'geen lokale foto'),'muted'));
+    if (storedPhoto) body.append(button('Open foto’s',() => this.go('photos')));
+    if (hit.location) {
+      const {latitude,longitude,accuracy,at} = hit.location;
+      const map = node('a','Open locatie in OpenStreetMap');
+      const base = 'https://www.openstreetmap.org/';
+      map.href = base+'?mlat='+encodeURIComponent(latitude)+'&mlon='+encodeURIComponent(longitude)+'#map=17/'+encodeURIComponent(latitude)+'/'+encodeURIComponent(longitude);
+      map.target = '_blank'; map.rel = 'noopener noreferrer';
+      body.append(node('p',latitude.toFixed(5)+', '+longitude.toFixed(5)+' · ±'+Math.round(accuracy)+' m · '+when(at)),map);
+    }
+    const notes = node('textarea');
+    notes.value = hit.notes || ''; notes.rows = 2; notes.maxLength = 1000;
+    notes.setAttribute('aria-label','Opmerking voor '+PlateValidator.format(hit.plate));
+    body.append(node('h3','Opmerking'),notes);
+    const actions = node('div',undefined,'toolbar');
+    actions.append(button('Opmerking bewaren',() => this.updateHit({...hit,notes:notes.value.trim()})),
+      button(hit.status === 'done' ? 'Heropenen' : 'Afhandelen',() => this.updateHit({...hit,notes:notes.value.trim(),status:hit.status === 'done' ? 'open' : 'done'})),
+      button('Hit verwijderen',async () => {
+        if (!globalThis.confirm('Deze hit met eventuele foto en GPS-gegevens verwijderen?')) return;
+        try {
+          if (hit.test) this.testHits = this.testHits.filter(item => item.id !== hit.id);
+          else await this.storage.deleteHit(hit.id);
+          this.selected.delete(hit.id);
+          await this.refresh();
+        } catch (error) { this.report('Verwijderen mislukt: '+error.message); }
+      },'danger'));
+    body.append(actions);
+    record.append(detail);
+    return record;
+  }
+  async updateHit(hit) {
+    try {
+      if (hit.test) this.testHits = this.testHits.map(item => item.id === hit.id ? hit : item);
+      else await this.storage.save(hit);
+      this.feedback('Hit bijgewerkt.');
+      await this.refresh();
+    } catch (error) { this.report('Bijwerken mislukt: '+error.message); }
+  }
+  clearUrls() {
+    this.urls.forEach(url => URL.revokeObjectURL(url));
+    this.urls = [];
+  }
+  drawPhotos() {
+    this.clearUrls();
+    const images = this.config.test ? [] : [...(this.photoIndex?.values() || [])].sort((a,b) => b.at-a.at);
+    const list = $('photos-list');
+    if (!images.length) { list.replaceChildren(node('p','Nog geen opgeslagen foto’s.','panel muted')); return; }
+    list.replaceChildren(...images.map(photo => {
+      const card = node('article',undefined,'panel stack photo');
+      const hit = this.hits.find(item => item.id === photo.id);
+      card.append(plateNode(hit?.plate,true),node('p',when(photo.at),'muted subtle'));
+      for (const [part,label] of [['original','Cameraframe'],['plate','Kentekenuitsnede']]) {
+        const blob = photo[part];
+        if (!(blob instanceof Blob)) continue;
+        const img = node('img'); img.alt = label; img.loading = 'lazy';
+        img.src = URL.createObjectURL(blob); this.urls.push(img.src);
+        const remove = button(label+' verwijderen',async () => {
+          if (!globalThis.confirm(label+' verwijderen?')) return;
+          try { await this.storage.deletePhoto(photo.id,part); await this.refresh(); }
+          catch (error) { this.report('Foto verwijderen mislukt: '+error.message); }
+        },'danger');
+        card.append(node('h3',label),img,remove);
+      }
+      return card;
+    }));
+  }
+  async deleteData(kind) {
+    const names = {photos:'alle foto’s',hits:'alle hits met bijbehorende foto’s',all:'alle applicatiegegevens'};
+    if (!globalThis.confirm('Wil je '+names[kind]+' definitief verwijderen uit deze browser?')) return;
+    try {
+      await this.storage.clear(kind !== 'photos');
+      if (kind === 'photos') for (const candidate of this.pending.values()) candidate.capture = null;
+      if (kind !== 'photos') {
+        this.testHits = []; this.pending.clear(); this.selected.clear(); this.latest = null;
+      }
+      if (kind === 'all') {
+        this.stop(); this.clearSearch();
+        this.rdw.cache.clear(); this.gate = new RecognitionGate(); this.stats = emptyStats();
+        await this.ocr.close();
+        this.settings.clear(); this.syncSettings(); this.drawStats(); this.drawStatus();
+      }
+      await this.refresh();
+      this.feedback('Lokale gegevens verwijderd.');
+    } catch (error) { this.report('Gegevens wissen mislukt: '+error.message); }
+  }
+  exportButtons() {
+    const canExport = this.activeHits().some(hit => this.selected.has(hit.id) && hit.status !== 'pending' && !hit.test);
+    $('csv').disabled = $('json').disabled = !canExport;
+  }
+  export(format) {
+    const data = this.activeHits().filter(hit => this.selected.has(hit.id) && hit.status !== 'pending' && !hit.test);
+    if (!data.length) return;
+    const file = Exporter.serialize(data,format,this.photoIndex);
+    const url = URL.createObjectURL(new Blob([file.text],{type:file.type}));
+    const anchor = node('a');
+    anchor.download = 'rdw-anpr-hits-'+dayKey()+'.'+format;
+    anchor.href = url;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url),2000);
+  }
+}
+
+class Exporter {
+  static serialize(hits,format,photos) {
+    const records = hits.map(hit => ({
+      id:hit.id,kenteken:PlateValidator.format(hit.plate),voertuig:hit.model,
+      waargenomenOp:new Date(hit.at).toISOString(),bevestigdOp:new Date(hit.confirmedAt).toISOString(),
+      signalen:hit.alerts.map(({id,label,priority}) => ({code:id,omschrijving:label,prioriteit:priority})),
+      prioriteit:hit.priority,ocrPercentage:hit.score,status:hit.status === 'done' ? 'Afgehandeld' : 'Bevestigd',
+      opmerking:hit.notes,gps:hit.location ? {breedtegraad:hit.location.latitude,lengtegraad:hit.location.longitude,
+        nauwkeurigheidMeter:hit.location.accuracy,vastgelegdOp:new Date(hit.location.at).toISOString()} : null,
+      fotoLokaal:photos?.has(hit.id) || false
+    }));
+    if (format === 'json') return {type:'application/json;charset=utf-8',text:JSON.stringify({applicatie:'RDW ANPR',versie:VERSION,hits:records},null,2)};
+    const quote = value => {
+      let text = String(value ?? '');
+      if (typeof value === 'string' && /^[\s]*[=+@\-\t\r\n]/.test(text)) text = "'"+text;
+      return '"'+text.replace(/"/g,'""')+'"';
+    };
+    const headings = ['ID','Kenteken','Voertuig','Waargenomen (UTC)','Bevestigd (UTC)','Signalen','Prioriteit','OCR (%)','Status',
+      'Opmerking','Breedtegraad','Lengtegraad','Nauwkeurigheid (m)','GPS-tijd (UTC)','Foto lokaal'];
+    const rows = records.map(record => [record.id,record.kenteken,record.voertuig,record.waargenomenOp,record.bevestigdOp,
+      record.signalen.map(signal => signal.omschrijving).join(' | '),record.prioriteit,record.ocrPercentage,record.status,record.opmerking,
+      record.gps?.breedtegraad,record.gps?.lengtegraad,record.gps?.nauwkeurigheidMeter,record.gps?.vastgelegdOp,record.fotoLokaal ? 'Ja' : 'Nee']);
+    return {type:'text/csv;charset=utf-8',text:'\uFEFF'+[headings,...rows].map(row => row.map(quote).join(';')).join('\r\n')};
+  }
+}
+new UIManager();
+</script>
+</body>
+</html>
+
+
+
+
+
+
